@@ -1,6 +1,7 @@
 package com.badlogic.gdx.box2d.utils;
 
 import com.badlogic.gdx.box2d.Box2d;
+import com.badlogic.gdx.box2d.Constants;
 import com.badlogic.gdx.box2d.structs.b2WorldDef;
 import com.badlogic.gdx.jnigen.runtime.closure.ClosureObject;
 import com.badlogic.gdx.jnigen.runtime.closure.PointingPoolManager;
@@ -22,23 +23,18 @@ import java.util.concurrent.locks.AbstractQueuedSynchronizer;
  */
 public class Box2dWorldTaskSystem implements Disposable {
 
-    private static final int MAX_TASKS = 128;
-
     private final Thread[] workers;
     private final int numWorkers;
     private final AtomicInteger aliveWorkers;
     private final Box2dWorldTaskSystemDeathHandler deathHandler;
-    private final BlockingQueue<Box2dTaskChunk> taskChunks;
-    private final Box2dCountdown[] countDownLatches = new Box2dCountdown[MAX_TASKS];
-    private final ClosureObject<Box2d.b2EnqueueTaskCallback> enqueueTaskCallback;
-    private final ClosureObject<Box2d.b2FinishTaskCallback> finishTaskCallback;
-    private final PointingPoolManager poolManager = new PointingPoolManager(2);
-    private final ArrayBlockingQueue<Box2dTaskChunk> chunkPool;
-    private final VoidPointer TASK_INDEX_WRAPPER = new VoidPointer(0L, false);
-    private final boolean poolingEnabled;
+    private final Box2dTask[] tasks = new Box2dTask[Constants.B2_MAX_TASKS];
+    private final BlockingQueue<Box2dTask> ready = new ArrayBlockingQueue<>(tasks.length);
+    private final ClosureObject<Box2d.b2EnqueueTaskCallbackFcn> enqueueTaskCallback;
+    private final ClosureObject<Box2d.b2FinishTaskCallbackFcn> finishTaskCallback;
+    private final VoidPointer taskHandle = new VoidPointer(0L, false);
 
     private int taskCount = 0;
-    private boolean running = true;
+    private volatile boolean running = true;
 
     /**
      * This method creates and configures a {@link b2WorldDef} to use a newly created {@link Box2dWorldTaskSystem}
@@ -61,33 +57,21 @@ public class Box2dWorldTaskSystem implements Disposable {
         if (numWorkers <= 1)
             throw new IllegalArgumentException("Number of workers must be greater than 1");
 
-        this.poolingEnabled = enablePooling;
+        numWorkers = Math.min(numWorkers, Constants.B2_MAX_WORKERS);
         this.numWorkers = numWorkers;
         this.workers = new Thread[numWorkers];
-        this.taskChunks = new ArrayBlockingQueue<>(MAX_TASKS * numWorkers);
-        this.chunkPool = new ArrayBlockingQueue<>(MAX_TASKS * numWorkers);
         this.aliveWorkers = new AtomicInteger(numWorkers);
         this.deathHandler = deathHandler;
 
-        for (int i = 0; i < MAX_TASKS; i++) {
-            countDownLatches[i] = new Box2dCountdown();
-        }
+        for (int i = 0; i < tasks.length; i++) tasks[i] = new Box2dTask();
 
         for (int i = 0; i < numWorkers; i++) {
             final int workerId = i;
             workers[i] = new Thread(() -> {
                 try {
-                    while (running) {
-                       try {
-                           Box2dTaskChunk task = taskChunks.take();
-                           task.execute(workerId);
-                           countDownLatches[task.taskIndex].countDown();
-                           if (poolingEnabled)
-                               chunkPool.offer(task);
-                       } catch (InterruptedException e) {
-                           break;
-                       }
-                   }
+                    while (running) ready.take().execute();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
                 } finally {
                     if (running)
                         onThreadDies();
@@ -97,39 +81,20 @@ public class Box2dWorldTaskSystem implements Disposable {
             workers[i].start();
         }
 
-        enqueueTaskCallback = ClosureObject.fromClosure(((task, itemCount, minRange, taskContext, userContext) -> {
+        enqueueTaskCallback = ClosureObject.fromClosure((task, taskContext, userContext) -> {
             if (!running)
                 throw new IllegalStateException("Scheduler shut down");
-            if (taskCount < MAX_TASKS) {
-                int numTasks = Math.min(numWorkers, (itemCount + minRange - 1) / minRange);
-                int baseItemsPerTask = itemCount / numTasks;
-                int remainingItems = itemCount % numTasks;
-
-                countDownLatches[taskCount].setCount(numTasks);
-
-                int start = 0;
-                for (int i = 0; i < numTasks; i++) {
-                    int itemsInThisTask = baseItemsPerTask + (i < remainingItems ? 1 : 0);
-                    int end = start + itemsInThisTask;
-
-                    Box2dTaskChunk box2DTaskChunk = poolingEnabled ? chunkPool.poll() : new Box2dTaskChunk();
-                    if (box2DTaskChunk == null)
-                        box2DTaskChunk = new Box2dTaskChunk();
-
-                    box2DTaskChunk.setData(taskCount, task, start, end, taskContext.getPointer());
-                    if (!taskChunks.offer(box2DTaskChunk))
-                        throw new IllegalStateException("Task queue is full - impossible");
-                    start = end;
-                }
-
-                TASK_INDEX_WRAPPER.setPointer(taskCount + 1);
-                taskCount++;
-                return TASK_INDEX_WRAPPER;
-            } else {
-                task.getClosure().b2TaskCallback_call(0, itemCount, 0, taskContext);
+            // Box2D owns partitioning and worker indices. Invoke each submitted context exactly once.
+            if (taskCount == tasks.length) {
+                task.getClosure().b2TaskCallbackFcn_call(taskContext);
                 return VoidPointer.NULL;
             }
-        }));
+            Box2dTask submitted = tasks[taskCount++];
+            submitted.prepare(task, taskContext);
+            ready.add(submitted);
+            taskHandle.setPointer(taskCount);
+            return taskHandle;
+        });
 
         finishTaskCallback = ClosureObject.fromClosure((userTask, userContext) -> {
             if (!running)
@@ -137,13 +102,14 @@ public class Box2dWorldTaskSystem implements Disposable {
 
             int taskId = (int) userTask.getPointer() - 1;
             try {
-                countDownLatches[taskId].await();
+                tasks[taskId].await();
             } catch (InterruptedException e) {
                 throw new Box2dWorldTaskSystemInterruptException(e);
             }
         });
 
-        if (poolingEnabled) {
+        if (enablePooling) {
+            PointingPoolManager poolManager = new PointingPoolManager(2);
             poolManager.addPool(VoidPointer::new, 2);
             enqueueTaskCallback.setPoolManager(poolManager);
             finishTaskCallback.setPoolManager(poolManager);
@@ -189,23 +155,35 @@ public class Box2dWorldTaskSystem implements Disposable {
         finishTaskCallback.free();
     }
 
-    private static class Box2dTaskChunk {
-        private int taskIndex;
-        private ClosureObject<Box2d.b2TaskCallback> task;
-        private int start;
-        private int end;
+    private static class Box2dTask extends AbstractQueuedSynchronizer {
+        private ClosureObject<Box2d.b2TaskCallbackFcn> task;
         private final VoidPointer taskContext = new VoidPointer(0L, false);
 
-        public void setData(int taskIndex, ClosureObject<Box2d.b2TaskCallback> task, int start, int end, long taskContext) {
-            this.taskIndex = taskIndex;
+        void prepare(ClosureObject<Box2d.b2TaskCallbackFcn> task, VoidPointer context) {
             this.task = task;
-            this.start = start;
-            this.end = end;
-            this.taskContext.setPointer(taskContext);
+            // The callback's pointer wrapper may return to its pool as soon as enqueue returns.
+            taskContext.setPointer(context.getPointer());
+            setState(1);
         }
 
-        public void execute(int workerId) {
-            task.getClosure().b2TaskCallback_call(start, end, workerId, taskContext);
+        void execute() {
+            task.getClosure().b2TaskCallbackFcn_call(taskContext);
+            releaseShared(1);
+        }
+
+        void await() throws InterruptedException {
+            acquireSharedInterruptibly(1);
+        }
+
+        @Override
+        protected int tryAcquireShared(int acquires) {
+            return getState() == 0 ? 1 : -1;
+        }
+
+        @Override
+        protected boolean tryReleaseShared(int releases) {
+            setState(0);
+            return true;
         }
     }
 
@@ -230,40 +208,4 @@ public class Box2dWorldTaskSystem implements Disposable {
         void taskSystemDied();
     }
 
-    private static class Box2dCountdown extends AbstractQueuedSynchronizer {
-
-        private Box2dCountdown() {
-            setState(0);
-        }
-
-        public void setCount(int count) {
-            setState(count);
-        }
-
-        public void await() throws InterruptedException {
-            acquireSharedInterruptibly(1);
-        }
-
-        public void countDown() {
-            releaseShared(1);
-        }
-
-        @Override
-        protected int tryAcquireShared(int acquires) {
-            return (getState() == 0) ? 1 : -1;
-        }
-
-        @Override
-        protected boolean tryReleaseShared(int releases) {
-            // Decrement count; signal when transition to zero
-            for (;;) {
-                int c = getState();
-                if (c == 0)
-                    return false;
-                int nextc = c - 1;
-                if (compareAndSetState(c, nextc))
-                    return nextc == 0;
-            }
-        }
-    }
 }

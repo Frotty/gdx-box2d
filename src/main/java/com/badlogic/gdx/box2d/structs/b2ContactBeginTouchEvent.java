@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -7,7 +8,7 @@ import com.badlogic.gdx.jnigen.runtime.pointer.Pointing;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2ShapeId;
-import com.badlogic.gdx.box2d.structs.b2Manifold;
+import com.badlogic.gdx.box2d.structs.b2ContactId;
 
 /**
  * A begin touch event is generated when two shapes begin touching.
@@ -19,7 +20,7 @@ public final class b2ContactBeginTouchEvent extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(23).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(28).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -123,43 +124,43 @@ public final class b2ContactBeginTouchEvent extends Struct {
     }
 
     /**
-     *  The initial contact manifold. This is recorded before the solver is called,
-     * 	 so all the impulses will be zero.
+     *  The transient contact id. This contact may be destroyed automatically when the world is
+     * 	 modified or simulated. Use b2Contact_IsValid before using this id.
      */
-    public b2Manifold manifold() {
-        return new b2Manifold(getPointer() + (16), false);
+    public b2ContactId contactId() {
+        return new b2ContactId(getPointer() + (16), false);
     }
 
     /**
-     *  The initial contact manifold. This is recorded before the solver is called,
-     * 	 so all the impulses will be zero.
+     *  The transient contact id. This contact may be destroyed automatically when the world is
+     * 	 modified or simulated. Use b2Contact_IsValid before using this id.
      */
-    public void manifold(b2Manifold toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (16), 112, this);
+    public void contactId(b2ContactId toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (16), 12, this);
     }
 
     /**
-     *  The initial contact manifold. This is recorded before the solver is called,
-     * 	 so all the impulses will be zero.
+     *  The transient contact id. This contact may be destroyed automatically when the world is
+     * 	 modified or simulated. Use b2Contact_IsValid before using this id.
      */
-    public b2Manifold getManifold() {
-        return new b2Manifold(getBufPtr().duplicate(16, 112), true);
+    public b2ContactId getContactId() {
+        return new b2ContactId(getBufPtr().duplicate(16, 12), true);
     }
 
     /**
-     *  The initial contact manifold. This is recorded before the solver is called,
-     * 	 so all the impulses will be zero.
+     *  The transient contact id. This contact may be destroyed automatically when the world is
+     * 	 modified or simulated. Use b2Contact_IsValid before using this id.
      */
-    public void getManifold(b2Manifold toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 112);
+    public void getContactId(b2ContactId toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 12);
     }
 
     /**
-     *  The initial contact manifold. This is recorded before the solver is called,
-     * 	 so all the impulses will be zero.
+     *  The transient contact id. This contact may be destroyed automatically when the world is
+     * 	 modified or simulated. Use b2Contact_IsValid before using this id.
      */
-    public void setManifold(b2Manifold toCopyFrom) {
-        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 112);
+    public void setContactId(b2ContactId toCopyFrom) {
+        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 12);
     }
 
     public static final class b2ContactBeginTouchEventPointer extends StackElementPointer<b2ContactBeginTouchEvent> {

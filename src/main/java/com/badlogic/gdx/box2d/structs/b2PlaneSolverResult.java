@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,7 +10,7 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * Result returned by b2SolvePlanes
+ * Result returned by b2SolvePlanes.
  */
 public final class b2PlaneSolverResult extends Struct {
 
@@ -18,7 +19,7 @@ public final class b2PlaneSolverResult extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(48).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(60).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -52,37 +53,37 @@ public final class b2PlaneSolverResult extends Struct {
     }
 
     /**
-     * The translation of the mover
+     * The final relative translation.
      */
-    public b2Vec2 translation() {
+    public b2Vec2 delta() {
         return new b2Vec2(getPointer(), false);
     }
 
     /**
-     * The translation of the mover
+     * The final relative translation.
      */
-    public void translation(b2Vec2 toSetPtr) {
+    public void delta(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer(), 8, this);
     }
 
     /**
-     * The translation of the mover
+     * The final relative translation.
      */
-    public b2Vec2 getTranslation() {
+    public b2Vec2 getDelta() {
         return new b2Vec2(getBufPtr().duplicate(0, 8), true);
     }
 
     /**
-     * The translation of the mover
+     * The final relative translation.
      */
-    public void getTranslation(b2Vec2 toCopyTo) {
+    public void getDelta(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
     }
 
     /**
-     * The translation of the mover
+     * The final relative translation.
      */
-    public void setTranslation(b2Vec2 toCopyFrom) {
+    public void setDelta(b2Vec2 toCopyFrom) {
         getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
     }
 

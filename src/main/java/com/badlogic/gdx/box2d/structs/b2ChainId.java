@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,7 +9,7 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 
 /**
- * Chain id references a chain instances. This should be treated as an opaque handle.
+ * Chain id references a chain instance. This should be treated as an opaque handle.
  */
 public final class b2ChainId extends Struct {
 
@@ -17,7 +18,7 @@ public final class b2ChainId extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(19).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(24).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -18,7 +19,7 @@ public final class b2SensorBeginTouchEvent extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(59).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(77).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -87,35 +88,35 @@ public final class b2SensorBeginTouchEvent extends Struct {
     }
 
     /**
-     * The id of the dynamic shape that began touching the sensor shape
+     * The id of the shape that began touching the sensor shape
      */
     public b2ShapeId visitorShapeId() {
         return new b2ShapeId(getPointer() + (8), false);
     }
 
     /**
-     * The id of the dynamic shape that began touching the sensor shape
+     * The id of the shape that began touching the sensor shape
      */
     public void visitorShapeId(b2ShapeId toSetPtr) {
         toSetPtr.setPointer(getPointer() + (8), 8, this);
     }
 
     /**
-     * The id of the dynamic shape that began touching the sensor shape
+     * The id of the shape that began touching the sensor shape
      */
     public b2ShapeId getVisitorShapeId() {
         return new b2ShapeId(getBufPtr().duplicate(8, 8), true);
     }
 
     /**
-     * The id of the dynamic shape that began touching the sensor shape
+     * The id of the shape that began touching the sensor shape
      */
     public void getVisitorShapeId(b2ShapeId toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 8, 8);
     }
 
     /**
-     * The id of the dynamic shape that began touching the sensor shape
+     * The id of the shape that began touching the sensor shape
      */
     public void setVisitorShapeId(b2ShapeId toCopyFrom) {
         getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);

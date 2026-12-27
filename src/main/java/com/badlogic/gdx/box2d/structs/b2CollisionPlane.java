@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,8 +10,8 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Plane;
 
 /**
- * These are collision planes that can be fed to b2SolvePlanes. Normally
- * this is assembled by the user from plane results in b2PlaneResult
+ * These are collision planes that can be fed to b2SolvePlanes. Normally this is assembled by the
+ * user from plane results in b2PlaneResult.
  */
 public final class b2CollisionPlane extends Struct {
 
@@ -19,7 +20,7 @@ public final class b2CollisionPlane extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(22).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(27).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -53,51 +54,51 @@ public final class b2CollisionPlane extends Struct {
     }
 
     /**
-     * The collision plane between the mover and some shape
+     * The collision plane between the mover and some shape.
      */
     public b2Plane plane() {
         return new b2Plane(getPointer(), false);
     }
 
     /**
-     * The collision plane between the mover and some shape
+     * The collision plane between the mover and some shape.
      */
     public void plane(b2Plane toSetPtr) {
         toSetPtr.setPointer(getPointer(), 12, this);
     }
 
     /**
-     * The collision plane between the mover and some shape
+     * The collision plane between the mover and some shape.
      */
     public b2Plane getPlane() {
         return new b2Plane(getBufPtr().duplicate(0, 12), true);
     }
 
     /**
-     * The collision plane between the mover and some shape
+     * The collision plane between the mover and some shape.
      */
     public void getPlane(b2Plane toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 12);
     }
 
     /**
-     * The collision plane between the mover and some shape
+     * The collision plane between the mover and some shape.
      */
     public void setPlane(b2Plane toCopyFrom) {
         getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 12);
     }
 
     /**
-     *  Setting this to FLT_MAX makes the plane as rigid as possible. Lower values can
-     * 	 make the plane collision soft. Usually in meters.
+     *  Setting this to FLT_MAX makes the plane as rigid as possible. Lower values can make the
+     * 	 plane collision soft. Usually in meters.
      */
     public float pushLimit() {
         return getBufPtr().getFloat(12);
     }
 
     /**
-     *  Setting this to FLT_MAX makes the plane as rigid as possible. Lower values can
-     * 	 make the plane collision soft. Usually in meters.
+     *  Setting this to FLT_MAX makes the plane as rigid as possible. Lower values can make the
+     * 	 plane collision soft. Usually in meters.
      */
     public void pushLimit(float pushLimit) {
         getBufPtr().setFloat(12, pushLimit);
@@ -118,14 +119,16 @@ public final class b2CollisionPlane extends Struct {
     }
 
     /**
-     * Indicates if b2ClipVector should clip against this plane. Should be false for soft collision.
+     *  Indicates if b2ClipVector should clip against this plane. Should be false for soft
+     * 	 collision.
      */
     public boolean clipVelocity() {
         return getBufPtr().getBoolean(20);
     }
 
     /**
-     * Indicates if b2ClipVector should clip against this plane. Should be false for soft collision.
+     *  Indicates if b2ClipVector should clip against this plane. Should be false for soft
+     * 	 collision.
      */
     public void clipVelocity(boolean clipVelocity) {
         getBufPtr().setBoolean(20, clipVelocity);

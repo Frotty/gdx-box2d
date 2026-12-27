@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,8 +11,8 @@ import com.badlogic.gdx.box2d.structs.b2Vec2;
 import com.badlogic.gdx.box2d.structs.b2Segment;
 
 /**
- * A line segment with one-sided collision. Only collides on the right side.
- * Several of these are generated for a chain shape.
+ * A line segment with one-sided collision. Only collides on the right side. Several of these are
+ * generated for a chain shape.
  * ghost1 -> point1 -> point2 -> ghost2
  */
 public final class b2ChainSegment extends Struct {
@@ -21,7 +22,7 @@ public final class b2ChainSegment extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(20).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(25).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

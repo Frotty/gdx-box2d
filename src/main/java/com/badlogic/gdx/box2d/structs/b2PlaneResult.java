@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,7 +11,8 @@ import com.badlogic.gdx.box2d.structs.b2Plane;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * These are the collision planes returned from b2World_CollideMover
+ * These are the collision planes returned from b2World_CollideMover. The plane and point are
+ * relative to the query origin, matching the mover capsule.
  */
 public final class b2PlaneResult extends Struct {
 
@@ -19,7 +21,7 @@ public final class b2PlaneResult extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(47).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(59).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -87,22 +89,37 @@ public final class b2PlaneResult extends Struct {
         getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 12);
     }
 
+    /**
+     * The collision point on the shape.
+     */
     public b2Vec2 point() {
         return new b2Vec2(getPointer() + (12), false);
     }
 
+    /**
+     * The collision point on the shape.
+     */
     public void point(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer() + (12), 8, this);
     }
 
+    /**
+     * The collision point on the shape.
+     */
     public b2Vec2 getPoint() {
         return new b2Vec2(getBufPtr().duplicate(12, 8), true);
     }
 
+    /**
+     * The collision point on the shape.
+     */
     public void getPoint(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 12, 8);
     }
 
+    /**
+     * The collision point on the shape.
+     */
     public void setPoint(b2Vec2 toCopyFrom) {
         getBufPtr().copyFrom(12, toCopyFrom.getBufPtr(), 0, 8);
     }

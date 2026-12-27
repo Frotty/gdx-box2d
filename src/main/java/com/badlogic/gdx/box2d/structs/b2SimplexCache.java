@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,10 +10,9 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.jnigen.runtime.pointer.integer.UBytePointer;
 
 /**
- * Used to warm start the GJK simplex. If you call this function multiple times with nearby
- * transforms this might improve performance. Otherwise you can zero initialize this.
- * The distance cache must be initialized to zero on the first call.
- * Users should generally just zero initialize this structure for each call.
+ * Used to warm start the GJK simplex. If you call b2ComputeShapeDistance multiple times with
+ * nearby transforms this might improve performance. The distance cache must be initialized to zero
+ * on the first call.
  */
 public final class b2SimplexCache extends Struct {
 
@@ -21,7 +21,7 @@ public final class b2SimplexCache extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(68).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(86).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

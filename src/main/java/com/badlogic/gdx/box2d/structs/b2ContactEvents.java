@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -11,9 +12,8 @@ import com.badlogic.gdx.box2d.structs.b2ContactEndTouchEvent;
 import com.badlogic.gdx.box2d.structs.b2ContactHitEvent;
 
 /**
- * Contact events are buffered in the Box2D world and are available
- * as event arrays after the time step is complete.
- * Note: these may become invalid if bodies and/or shapes are destroyed
+ * Contact events are buffered in the Box2D world and are available as event arrays after the time
+ * step is complete. Note: these may become invalid if bodies and/or shapes are destroyed
  */
 public final class b2ContactEvents extends Struct {
 
@@ -22,7 +22,7 @@ public final class b2ContactEvents extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(26).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(31).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,9 +9,9 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 
 /**
- * The query filter is used to filter collisions between queries and shapes. For example,
- * you may want a ray-cast representing a projectile to hit players and the static environment
- * but not debris.
+ * The query filter is used to filter collisions between queries and shapes. For example, you may
+ * want a ray-cast representing a projectile to hit players and the static environment but not
+ * debris.
  * @ingroup shape
  */
 public final class b2QueryFilter extends Struct {
@@ -20,7 +21,7 @@ public final class b2QueryFilter extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(52).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(65).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -68,16 +69,16 @@ public final class b2QueryFilter extends Struct {
     }
 
     /**
-     *  The collision mask bits. This states the shape categories that this
-     * 	 query would accept for collision.
+     *  The collision mask bits. This states the shape categories that this query would accept for
+     * 	 collision.
      */
     public long maskBits() {
         return getBufPtr().getLong(8);
     }
 
     /**
-     *  The collision mask bits. This states the shape categories that this
-     * 	 query would accept for collision.
+     *  The collision mask bits. This states the shape categories that this query would accept for
+     * 	 collision.
      */
     public void maskBits(long maskBits) {
         getBufPtr().setLong(8, maskBits);

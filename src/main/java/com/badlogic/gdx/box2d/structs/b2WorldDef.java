@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,18 +9,19 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 import com.badlogic.gdx.jnigen.runtime.closure.ClosureObject;
-import com.badlogic.gdx.box2d.Box2d.b2FrictionCallback;
-import com.badlogic.gdx.box2d.Box2d_Internal.b2FrictionCallback_Internal;
-import com.badlogic.gdx.box2d.Box2d.b2RestitutionCallback;
-import com.badlogic.gdx.box2d.Box2d_Internal.b2RestitutionCallback_Internal;
-import com.badlogic.gdx.box2d.Box2d.b2EnqueueTaskCallback;
-import com.badlogic.gdx.box2d.Box2d_Internal.b2EnqueueTaskCallback_Internal;
-import com.badlogic.gdx.box2d.Box2d.b2FinishTaskCallback;
-import com.badlogic.gdx.box2d.Box2d_Internal.b2FinishTaskCallback_Internal;
+import com.badlogic.gdx.box2d.Box2d.b2FrictionCallbackFcn;
+import com.badlogic.gdx.box2d.Box2d_Internal.b2FrictionCallbackFcn_Internal;
+import com.badlogic.gdx.box2d.Box2d.b2RestitutionCallbackFcn;
+import com.badlogic.gdx.box2d.Box2d_Internal.b2RestitutionCallbackFcn_Internal;
+import com.badlogic.gdx.box2d.Box2d.b2EnqueueTaskCallbackFcn;
+import com.badlogic.gdx.box2d.Box2d_Internal.b2EnqueueTaskCallbackFcn_Internal;
+import com.badlogic.gdx.box2d.Box2d.b2FinishTaskCallbackFcn;
+import com.badlogic.gdx.box2d.Box2d_Internal.b2FinishTaskCallbackFcn_Internal;
+import com.badlogic.gdx.box2d.structs.b2Capacity;
 
 /**
- * World definition used to create a simulation world.
- * Must be initialized using b2DefaultWorldDef().
+ * World definition used to create a simulation world. Must be initialized using
+ * b2DefaultWorldDef().
  * @ingroup world
  */
 public final class b2WorldDef extends Struct {
@@ -29,7 +31,7 @@ public final class b2WorldDef extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(81).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(98).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -98,247 +100,314 @@ public final class b2WorldDef extends Struct {
     }
 
     /**
-     *  Restitution speed threshold, usually in m/s. Collisions above this
-     * 	 speed have restitution applied (will bounce).
+     *  Restitution speed threshold, usually in m/s. Collisions above this speed have restitution
+     * 	 applied (will bounce).
      */
     public float restitutionThreshold() {
         return getBufPtr().getFloat(8);
     }
 
     /**
-     *  Restitution speed threshold, usually in m/s. Collisions above this
-     * 	 speed have restitution applied (will bounce).
+     *  Restitution speed threshold, usually in m/s. Collisions above this speed have restitution
+     * 	 applied (will bounce).
      */
     public void restitutionThreshold(float restitutionThreshold) {
         getBufPtr().setFloat(8, restitutionThreshold);
     }
 
     /**
+     *  Number of iterations of the restitution solver. More iterations can lead to less box
+     * 	 spinning.
+     * 	 @see B2_MAX_RESTITUTION_ITERATIONS
+     */
+    public int restitutionIterations() {
+        return getBufPtr().getInt(12);
+    }
+
+    /**
+     *  Number of iterations of the restitution solver. More iterations can lead to less box
+     * 	 spinning.
+     * 	 @see B2_MAX_RESTITUTION_ITERATIONS
+     */
+    public void restitutionIterations(int restitutionIterations) {
+        getBufPtr().setInt(12, restitutionIterations);
+    }
+
+    /**
+     * Enable full contact propagation in the restitution solver. Expensive. (Experimental)
+     */
+    public boolean enableRestitutionPropagation() {
+        return getBufPtr().getBoolean(16);
+    }
+
+    /**
+     * Enable full contact propagation in the restitution solver. Expensive. (Experimental)
+     */
+    public void enableRestitutionPropagation(boolean enableRestitutionPropagation) {
+        getBufPtr().setBoolean(16, enableRestitutionPropagation);
+    }
+
+    /**
      * Threshold speed for hit events. Usually meters per second.
      */
     public float hitEventThreshold() {
-        return getBufPtr().getFloat(12);
+        return getBufPtr().getFloat(20);
     }
 
     /**
      * Threshold speed for hit events. Usually meters per second.
      */
     public void hitEventThreshold(float hitEventThreshold) {
-        getBufPtr().setFloat(12, hitEventThreshold);
+        getBufPtr().setFloat(20, hitEventThreshold);
     }
 
     /**
-     * Contact stiffness. Cycles per second. Increasing this increases the speed of overlap recovery, but can introduce jitter.
+     *  Contact stiffness. Cycles per second. Increasing this increases the speed of overlap
+     * 	 recovery, but can introduce jitter.
      */
     public float contactHertz() {
-        return getBufPtr().getFloat(16);
-    }
-
-    /**
-     * Contact stiffness. Cycles per second. Increasing this increases the speed of overlap recovery, but can introduce jitter.
-     */
-    public void contactHertz(float contactHertz) {
-        getBufPtr().setFloat(16, contactHertz);
-    }
-
-    /**
-     *  Contact bounciness. Non-dimensional. You can speed up overlap recovery by decreasing this with
-     * 	 the trade-off that overlap resolution becomes more energetic.
-     */
-    public float contactDampingRatio() {
-        return getBufPtr().getFloat(20);
-    }
-
-    /**
-     *  Contact bounciness. Non-dimensional. You can speed up overlap recovery by decreasing this with
-     * 	 the trade-off that overlap resolution becomes more energetic.
-     */
-    public void contactDampingRatio(float contactDampingRatio) {
-        getBufPtr().setFloat(20, contactDampingRatio);
-    }
-
-    /**
-     *  This parameter controls how fast overlap is resolved and usually has units of meters per second. This only
-     * 	 puts a cap on the resolution speed. The resolution speed is increased by increasing the hertz and/or
-     * 	 decreasing the damping ratio.
-     */
-    public float maxContactPushSpeed() {
         return getBufPtr().getFloat(24);
     }
 
     /**
-     *  This parameter controls how fast overlap is resolved and usually has units of meters per second. This only
-     * 	 puts a cap on the resolution speed. The resolution speed is increased by increasing the hertz and/or
-     * 	 decreasing the damping ratio.
+     *  Contact stiffness. Cycles per second. Increasing this increases the speed of overlap
+     * 	 recovery, but can introduce jitter.
      */
-    public void maxContactPushSpeed(float maxContactPushSpeed) {
-        getBufPtr().setFloat(24, maxContactPushSpeed);
+    public void contactHertz(float contactHertz) {
+        getBufPtr().setFloat(24, contactHertz);
+    }
+
+    /**
+     *  Contact bounciness. Non-dimensional. You can speed up overlap recovery by decreasing this
+     * 	 with the trade-off that overlap resolution becomes more energetic.
+     */
+    public float contactDampingRatio() {
+        return getBufPtr().getFloat(28);
+    }
+
+    /**
+     *  Contact bounciness. Non-dimensional. You can speed up overlap recovery by decreasing this
+     * 	 with the trade-off that overlap resolution becomes more energetic.
+     */
+    public void contactDampingRatio(float contactDampingRatio) {
+        getBufPtr().setFloat(28, contactDampingRatio);
+    }
+
+    /**
+     *  This parameter controls how fast overlap is resolved and usually has units of meters per
+     * 	 second. This only puts a cap on the resolution speed. The resolution speed is increased by
+     * 	 increasing the hertz and/or decreasing the damping ratio.
+     */
+    public float contactSpeed() {
+        return getBufPtr().getFloat(32);
+    }
+
+    /**
+     *  This parameter controls how fast overlap is resolved and usually has units of meters per
+     * 	 second. This only puts a cap on the resolution speed. The resolution speed is increased by
+     * 	 increasing the hertz and/or decreasing the damping ratio.
+     */
+    public void contactSpeed(float contactSpeed) {
+        getBufPtr().setFloat(32, contactSpeed);
     }
 
     /**
      * Maximum linear speed. Usually meters per second.
      */
     public float maximumLinearSpeed() {
-        return getBufPtr().getFloat(28);
+        return getBufPtr().getFloat(36);
     }
 
     /**
      * Maximum linear speed. Usually meters per second.
      */
     public void maximumLinearSpeed(float maximumLinearSpeed) {
-        getBufPtr().setFloat(28, maximumLinearSpeed);
+        getBufPtr().setFloat(36, maximumLinearSpeed);
     }
 
     /**
      * Optional mixing callback for friction. The default uses sqrt(frictionA * frictionB).
      */
-    public ClosureObject<b2FrictionCallback> frictionCallback() {
-        return CHandler.getClosureObject(getBufPtr().getNativePointer(32), b2FrictionCallback_Internal::b2FrictionCallback_downcall);
+    public ClosureObject<b2FrictionCallbackFcn> frictionCallback() {
+        return CHandler.getClosureObject(getBufPtr().getNativePointer(40), b2FrictionCallbackFcn_Internal::b2FrictionCallbackFcn_downcall);
     }
 
     /**
      * Optional mixing callback for friction. The default uses sqrt(frictionA * frictionB).
      */
-    public void frictionCallback(ClosureObject<b2FrictionCallback> frictionCallback) {
-        getBufPtr().setNativePointer(32, frictionCallback.getPointer());
+    public void frictionCallback(ClosureObject<b2FrictionCallbackFcn> frictionCallback) {
+        getBufPtr().setNativePointer(40, frictionCallback.getPointer());
     }
 
     /**
      * Optional mixing callback for restitution. The default uses max(restitutionA, restitutionB).
      */
-    public ClosureObject<b2RestitutionCallback> restitutionCallback() {
-        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 40 : 36), b2RestitutionCallback_Internal::b2RestitutionCallback_downcall);
+    public ClosureObject<b2RestitutionCallbackFcn> restitutionCallback() {
+        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 48 : 44), b2RestitutionCallbackFcn_Internal::b2RestitutionCallbackFcn_downcall);
     }
 
     /**
      * Optional mixing callback for restitution. The default uses max(restitutionA, restitutionB).
      */
-    public void restitutionCallback(ClosureObject<b2RestitutionCallback> restitutionCallback) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 40 : 36, restitutionCallback.getPointer());
+    public void restitutionCallback(ClosureObject<b2RestitutionCallbackFcn> restitutionCallback) {
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 48 : 44, restitutionCallback.getPointer());
     }
 
     /**
      * Can bodies go to sleep to improve performance
      */
     public boolean enableSleep() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 48 : 40);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 56 : 48);
     }
 
     /**
      * Can bodies go to sleep to improve performance
      */
     public void enableSleep(boolean enableSleep) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 48 : 40, enableSleep);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 56 : 48, enableSleep);
     }
 
     /**
      * Enable continuous collision
      */
     public boolean enableContinuous() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 49 : 41);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 57 : 49);
     }
 
     /**
      * Enable continuous collision
      */
     public void enableContinuous(boolean enableContinuous) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 49 : 41, enableContinuous);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 57 : 49, enableContinuous);
     }
 
     /**
-     *  Number of workers to use with the provided task system. Box2D performs best when using only
-     * 	 performance cores and accessing a single L2 cache. Efficiency cores and hyper-threading provide
-     * 	 little benefit and may even harm performance.
-     * 	 @note Box2D does not create threads. This is the number of threads your applications has created
-     * 	 that you are allocating to b2World_Step.
-     * 	 @warning Do not modify the default value unless you are also providing a task system and providing
-     * 	 task callbacks (enqueueTask and finishTask).
+     *  Number of workers for multithreading. Box2D performs best when using performance cores and
+     * 	 accessing a single L3 cache (uniform memory). Efficiency cores and SMT provide little
+     * 	 benefit and may even harm performance. This is clamped to the range [1, B2_MAX_WORKERS]. If
+     * 	 task callbacks are provided then Box2D will use the user provided task system. If no task
+     * 	 callbacks are installed then Box2D will run single-threaded with a worker count of 1, or use
+     * 	 the internal scheduler with a worker count greater than 1.
      */
     public int workerCount() {
-        return getBufPtr().getInt(CHandler.IS_64_BIT ? 52 : 44);
+        return getBufPtr().getInt(CHandler.IS_64_BIT ? 60 : 52);
     }
 
     /**
-     *  Number of workers to use with the provided task system. Box2D performs best when using only
-     * 	 performance cores and accessing a single L2 cache. Efficiency cores and hyper-threading provide
-     * 	 little benefit and may even harm performance.
-     * 	 @note Box2D does not create threads. This is the number of threads your applications has created
-     * 	 that you are allocating to b2World_Step.
-     * 	 @warning Do not modify the default value unless you are also providing a task system and providing
-     * 	 task callbacks (enqueueTask and finishTask).
+     *  Number of workers for multithreading. Box2D performs best when using performance cores and
+     * 	 accessing a single L3 cache (uniform memory). Efficiency cores and SMT provide little
+     * 	 benefit and may even harm performance. This is clamped to the range [1, B2_MAX_WORKERS]. If
+     * 	 task callbacks are provided then Box2D will use the user provided task system. If no task
+     * 	 callbacks are installed then Box2D will run single-threaded with a worker count of 1, or use
+     * 	 the internal scheduler with a worker count greater than 1.
      */
     public void workerCount(int workerCount) {
-        getBufPtr().setInt(CHandler.IS_64_BIT ? 52 : 44, workerCount);
+        getBufPtr().setInt(CHandler.IS_64_BIT ? 60 : 52, workerCount);
     }
 
     /**
      * Function to spawn tasks
      */
-    public ClosureObject<b2EnqueueTaskCallback> enqueueTask() {
-        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 56 : 48), b2EnqueueTaskCallback_Internal::b2EnqueueTaskCallback_downcall);
+    public ClosureObject<b2EnqueueTaskCallbackFcn> enqueueTask() {
+        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 64 : 56), b2EnqueueTaskCallbackFcn_Internal::b2EnqueueTaskCallbackFcn_downcall);
     }
 
     /**
      * Function to spawn tasks
      */
-    public void enqueueTask(ClosureObject<b2EnqueueTaskCallback> enqueueTask) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 56 : 48, enqueueTask.getPointer());
+    public void enqueueTask(ClosureObject<b2EnqueueTaskCallbackFcn> enqueueTask) {
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 64 : 56, enqueueTask.getPointer());
     }
 
     /**
      * Function to finish a task
      */
-    public ClosureObject<b2FinishTaskCallback> finishTask() {
-        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 64 : 52), b2FinishTaskCallback_Internal::b2FinishTaskCallback_downcall);
+    public ClosureObject<b2FinishTaskCallbackFcn> finishTask() {
+        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 72 : 60), b2FinishTaskCallbackFcn_Internal::b2FinishTaskCallbackFcn_downcall);
     }
 
     /**
      * Function to finish a task
      */
-    public void finishTask(ClosureObject<b2FinishTaskCallback> finishTask) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 64 : 52, finishTask.getPointer());
+    public void finishTask(ClosureObject<b2FinishTaskCallbackFcn> finishTask) {
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 72 : 60, finishTask.getPointer());
     }
 
     /**
      * User context that is provided to enqueueTask and finishTask
      */
     public VoidPointer userTaskContext() {
-        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 72 : 56), false);
+        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 80 : 64), false);
     }
 
     /**
      * User context that is provided to enqueueTask and finishTask
      */
     public void userTaskContext(VoidPointer userTaskContext) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 72 : 56, userTaskContext.getPointer());
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 80 : 64, userTaskContext.getPointer());
     }
 
     /**
      * User data
      */
     public VoidPointer userData() {
-        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 80 : 60), false);
+        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 88 : 68), false);
     }
 
     /**
      * User data
      */
     public void userData(VoidPointer userData) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 80 : 60, userData.getPointer());
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 88 : 68, userData.getPointer());
+    }
+
+    /**
+     * Optional initial capacities
+     */
+    public b2Capacity capacity() {
+        return new b2Capacity(getPointer() + (CHandler.IS_64_BIT ? 96 : 72), false);
+    }
+
+    /**
+     * Optional initial capacities
+     */
+    public void capacity(b2Capacity toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 96 : 72), 24, this);
+    }
+
+    /**
+     * Optional initial capacities
+     */
+    public b2Capacity copyCapacity() {
+        return new b2Capacity(getBufPtr().duplicate(CHandler.IS_64_BIT ? 96 : 72, 24), true);
+    }
+
+    /**
+     * Optional initial capacities
+     */
+    public void getCapacity(b2Capacity toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 96 : 72, 24);
+    }
+
+    /**
+     * Optional initial capacities
+     */
+    public void setCapacity(b2Capacity toCopyFrom) {
+        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 96 : 72, toCopyFrom.getBufPtr(), 0, 24);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public int internalValue() {
-        return getBufPtr().getInt(CHandler.IS_64_BIT ? 88 : 64);
+        return getBufPtr().getInt(CHandler.IS_64_BIT ? 120 : 96);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public void internalValue(int internalValue) {
-        getBufPtr().setInt(CHandler.IS_64_BIT ? 88 : 64, internalValue);
+        getBufPtr().setInt(CHandler.IS_64_BIT ? 120 : 96, internalValue);
     }
 
     public static final class b2WorldDefPointer extends StackElementPointer<b2WorldDef> {

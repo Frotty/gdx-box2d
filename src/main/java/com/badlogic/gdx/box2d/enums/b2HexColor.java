@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.enums;
 
 import com.badlogic.gdx.jnigen.runtime.pointer.EnumPointer;
@@ -10,6 +11,7 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
  * See https://www.rapidtables.com/web/color/index.html
  * https://johndecember.com/html/spec/colorsvg.html
  * https://upload.wikimedia.org/wikipedia/commons/2/2b/SVG_Recognized_color_keyword_names.svg
+ * @ingroup debug
  */
 public enum b2HexColor implements CEnum {
 

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,8 +9,8 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 
 /**
- * @cond
  * Profiling data. Times are in milliseconds.
+ * @ingroup world
  */
 public final class b2Profile extends Struct {
 
@@ -18,7 +19,7 @@ public final class b2Profile extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(51).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(64).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -51,180 +52,280 @@ public final class b2Profile extends Struct {
         ptr.setPointer(this);
     }
 
+    /**
+     */
     public float step() {
         return getBufPtr().getFloat(0);
     }
 
+    /**
+     */
     public void step(float step) {
         getBufPtr().setFloat(0, step);
     }
 
+    /**
+     */
     public float pairs() {
         return getBufPtr().getFloat(4);
     }
 
+    /**
+     */
     public void pairs(float pairs) {
         getBufPtr().setFloat(4, pairs);
     }
 
+    /**
+     */
     public float collide() {
         return getBufPtr().getFloat(8);
     }
 
+    /**
+     */
     public void collide(float collide) {
         getBufPtr().setFloat(8, collide);
     }
 
+    /**
+     */
     public float solve() {
         return getBufPtr().getFloat(12);
     }
 
+    /**
+     */
     public void solve(float solve) {
         getBufPtr().setFloat(12, solve);
     }
 
-    public float mergeIslands() {
+    /**
+     */
+    public float solverSetup() {
         return getBufPtr().getFloat(16);
     }
 
-    public void mergeIslands(float mergeIslands) {
-        getBufPtr().setFloat(16, mergeIslands);
+    /**
+     */
+    public void solverSetup(float solverSetup) {
+        getBufPtr().setFloat(16, solverSetup);
     }
 
-    public float prepareStages() {
+    /**
+     */
+    public float constraints() {
         return getBufPtr().getFloat(20);
     }
 
-    public void prepareStages(float prepareStages) {
-        getBufPtr().setFloat(20, prepareStages);
+    /**
+     */
+    public void constraints(float constraints) {
+        getBufPtr().setFloat(20, constraints);
     }
 
-    public float solveConstraints() {
+    /**
+     */
+    public float prepareConstraints() {
         return getBufPtr().getFloat(24);
     }
 
-    public void solveConstraints(float solveConstraints) {
-        getBufPtr().setFloat(24, solveConstraints);
+    /**
+     */
+    public void prepareConstraints(float prepareConstraints) {
+        getBufPtr().setFloat(24, prepareConstraints);
     }
 
-    public float prepareConstraints() {
+    /**
+     */
+    public float integrateVelocities() {
         return getBufPtr().getFloat(28);
     }
 
-    public void prepareConstraints(float prepareConstraints) {
-        getBufPtr().setFloat(28, prepareConstraints);
+    /**
+     */
+    public void integrateVelocities(float integrateVelocities) {
+        getBufPtr().setFloat(28, integrateVelocities);
     }
 
-    public float integrateVelocities() {
+    /**
+     */
+    public float warmStart() {
         return getBufPtr().getFloat(32);
     }
 
-    public void integrateVelocities(float integrateVelocities) {
-        getBufPtr().setFloat(32, integrateVelocities);
+    /**
+     */
+    public void warmStart(float warmStart) {
+        getBufPtr().setFloat(32, warmStart);
     }
 
-    public float warmStart() {
+    /**
+     */
+    public float solveImpulses() {
         return getBufPtr().getFloat(36);
     }
 
-    public void warmStart(float warmStart) {
-        getBufPtr().setFloat(36, warmStart);
+    /**
+     */
+    public void solveImpulses(float solveImpulses) {
+        getBufPtr().setFloat(36, solveImpulses);
     }
 
-    public float solveImpulses() {
+    /**
+     */
+    public float integratePositions() {
         return getBufPtr().getFloat(40);
     }
 
-    public void solveImpulses(float solveImpulses) {
-        getBufPtr().setFloat(40, solveImpulses);
+    /**
+     */
+    public void integratePositions(float integratePositions) {
+        getBufPtr().setFloat(40, integratePositions);
     }
 
-    public float integratePositions() {
+    /**
+     */
+    public float relaxImpulses() {
         return getBufPtr().getFloat(44);
     }
 
-    public void integratePositions(float integratePositions) {
-        getBufPtr().setFloat(44, integratePositions);
+    /**
+     */
+    public void relaxImpulses(float relaxImpulses) {
+        getBufPtr().setFloat(44, relaxImpulses);
     }
 
-    public float relaxImpulses() {
+    /**
+     */
+    public float restitution() {
         return getBufPtr().getFloat(48);
     }
 
-    public void relaxImpulses(float relaxImpulses) {
-        getBufPtr().setFloat(48, relaxImpulses);
+    /**
+     */
+    public void restitution(float restitution) {
+        getBufPtr().setFloat(48, restitution);
     }
 
-    public float applyRestitution() {
+    /**
+     */
+    public float storeImpulses() {
         return getBufPtr().getFloat(52);
     }
 
-    public void applyRestitution(float applyRestitution) {
-        getBufPtr().setFloat(52, applyRestitution);
+    /**
+     */
+    public void storeImpulses(float storeImpulses) {
+        getBufPtr().setFloat(52, storeImpulses);
     }
 
-    public float storeImpulses() {
+    /**
+     */
+    public float splitIslands() {
         return getBufPtr().getFloat(56);
     }
 
-    public void storeImpulses(float storeImpulses) {
-        getBufPtr().setFloat(56, storeImpulses);
+    /**
+     */
+    public void splitIslands(float splitIslands) {
+        getBufPtr().setFloat(56, splitIslands);
     }
 
-    public float splitIslands() {
+    /**
+     */
+    public float transforms() {
         return getBufPtr().getFloat(60);
     }
 
-    public void splitIslands(float splitIslands) {
-        getBufPtr().setFloat(60, splitIslands);
+    /**
+     */
+    public void transforms(float transforms) {
+        getBufPtr().setFloat(60, transforms);
     }
 
-    public float transforms() {
+    /**
+     */
+    public float sensorHits() {
         return getBufPtr().getFloat(64);
     }
 
-    public void transforms(float transforms) {
-        getBufPtr().setFloat(64, transforms);
+    /**
+     */
+    public void sensorHits(float sensorHits) {
+        getBufPtr().setFloat(64, sensorHits);
     }
 
-    public float hitEvents() {
+    /**
+     */
+    public float jointEvents() {
         return getBufPtr().getFloat(68);
     }
 
-    public void hitEvents(float hitEvents) {
-        getBufPtr().setFloat(68, hitEvents);
+    /**
+     */
+    public void jointEvents(float jointEvents) {
+        getBufPtr().setFloat(68, jointEvents);
     }
 
-    public float refit() {
+    /**
+     */
+    public float hitEvents() {
         return getBufPtr().getFloat(72);
     }
 
-    public void refit(float refit) {
-        getBufPtr().setFloat(72, refit);
+    /**
+     */
+    public void hitEvents(float hitEvents) {
+        getBufPtr().setFloat(72, hitEvents);
     }
 
-    public float bullets() {
+    /**
+     */
+    public float refit() {
         return getBufPtr().getFloat(76);
     }
 
-    public void bullets(float bullets) {
-        getBufPtr().setFloat(76, bullets);
+    /**
+     */
+    public void refit(float refit) {
+        getBufPtr().setFloat(76, refit);
     }
 
-    public float sleepIslands() {
+    /**
+     */
+    public float bullets() {
         return getBufPtr().getFloat(80);
     }
 
-    public void sleepIslands(float sleepIslands) {
-        getBufPtr().setFloat(80, sleepIslands);
+    /**
+     */
+    public void bullets(float bullets) {
+        getBufPtr().setFloat(80, bullets);
     }
 
-    public float sensors() {
+    /**
+     */
+    public float sleepIslands() {
         return getBufPtr().getFloat(84);
     }
 
+    /**
+     */
+    public void sleepIslands(float sleepIslands) {
+        getBufPtr().setFloat(84, sleepIslands);
+    }
+
+    /**
+     */
+    public float sensors() {
+        return getBufPtr().getFloat(88);
+    }
+
+    /**
+     */
     public void sensors(float sensors) {
-        getBufPtr().setFloat(84, sensors);
+        getBufPtr().setFloat(88, sensors);
     }
 
     public static final class b2ProfilePointer extends StackElementPointer<b2Profile> {

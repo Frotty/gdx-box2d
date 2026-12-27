@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,8 +9,7 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 
 /**
- * 2D vector
- * This can be used to represent a point or free vector
+ * 2D vector This can be used to represent a point or free vector
  */
 public final class b2Vec2 extends Struct {
 
@@ -18,7 +18,7 @@ public final class b2Vec2 extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(77).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(94).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

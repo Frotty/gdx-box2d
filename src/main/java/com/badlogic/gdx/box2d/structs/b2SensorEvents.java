@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,9 +11,9 @@ import com.badlogic.gdx.box2d.structs.b2SensorBeginTouchEvent;
 import com.badlogic.gdx.box2d.structs.b2SensorEndTouchEvent;
 
 /**
- * Sensor events are buffered in the Box2D world and are available
- * as begin/end overlap event arrays after the time step is complete.
- * Note: these may become invalid if bodies and/or shapes are destroyed
+ * Sensor events are buffered in the world and are available as begin/end overlap event arrays
+ * after the time step is complete. Note: these may become invalid if bodies and/or shapes are
+ * destroyed
  */
 public final class b2SensorEvents extends Struct {
 
@@ -21,7 +22,7 @@ public final class b2SensorEvents extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(61).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(79).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

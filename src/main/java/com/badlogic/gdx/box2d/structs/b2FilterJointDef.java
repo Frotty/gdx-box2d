@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -6,7 +7,7 @@ import com.badlogic.gdx.jnigen.runtime.pointer.StackElementPointer;
 import com.badlogic.gdx.jnigen.runtime.pointer.Pointing;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
-import com.badlogic.gdx.box2d.structs.b2BodyId;
+import com.badlogic.gdx.box2d.structs.b2JointDef;
 
 /**
  * A filter joint is used to disable collision between two specific bodies.
@@ -20,7 +21,7 @@ public final class b2FilterJointDef extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(37).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(43).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -54,101 +55,52 @@ public final class b2FilterJointDef extends Struct {
     }
 
     /**
-     * The first attached body.
+     * Base joint definition
      */
-    public b2BodyId bodyIdA() {
-        return new b2BodyId(getPointer(), false);
+    public b2JointDef base() {
+        return new b2JointDef(getPointer(), false);
     }
 
     /**
-     * The first attached body.
+     * Base joint definition
      */
-    public void bodyIdA(b2BodyId toSetPtr) {
-        toSetPtr.setPointer(getPointer(), 8, this);
+    public void base(b2JointDef toSetPtr) {
+        toSetPtr.setPointer(getPointer(), CHandler.IS_64_BIT ? 80 : 76, this);
     }
 
     /**
-     * The first attached body.
+     * Base joint definition
      */
-    public b2BodyId getBodyIdA() {
-        return new b2BodyId(getBufPtr().duplicate(0, 8), true);
+    public b2JointDef getBase() {
+        return new b2JointDef(getBufPtr().duplicate(0, CHandler.IS_64_BIT ? 80 : 76), true);
     }
 
     /**
-     * The first attached body.
+     * Base joint definition
      */
-    public void getBodyIdA(b2BodyId toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
+    public void getBase(b2JointDef toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
-     * The first attached body.
+     * Base joint definition
      */
-    public void setBodyIdA(b2BodyId toCopyFrom) {
-        getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     * The second attached body.
-     */
-    public b2BodyId bodyIdB() {
-        return new b2BodyId(getPointer() + (8), false);
-    }
-
-    /**
-     * The second attached body.
-     */
-    public void bodyIdB(b2BodyId toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (8), 8, this);
-    }
-
-    /**
-     * The second attached body.
-     */
-    public b2BodyId getBodyIdB() {
-        return new b2BodyId(getBufPtr().duplicate(8, 8), true);
-    }
-
-    /**
-     * The second attached body.
-     */
-    public void getBodyIdB(b2BodyId toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 8, 8);
-    }
-
-    /**
-     * The second attached body.
-     */
-    public void setBodyIdB(b2BodyId toCopyFrom) {
-        getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     * User data pointer
-     */
-    public VoidPointer userData() {
-        return new VoidPointer(getBufPtr().getNativePointer(16), false);
-    }
-
-    /**
-     * User data pointer
-     */
-    public void userData(VoidPointer userData) {
-        getBufPtr().setNativePointer(16, userData.getPointer());
+    public void setBase(b2JointDef toCopyFrom) {
+        getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public int internalValue() {
-        return getBufPtr().getInt(CHandler.IS_64_BIT ? 24 : 20);
+        return getBufPtr().getInt(CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public void internalValue(int internalValue) {
-        getBufPtr().setInt(CHandler.IS_64_BIT ? 24 : 20, internalValue);
+        getBufPtr().setInt(CHandler.IS_64_BIT ? 80 : 76, internalValue);
     }
 
     public static final class b2FilterJointDefPointer extends StackElementPointer<b2FilterJointDef> {

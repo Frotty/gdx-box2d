@@ -7,7 +7,6 @@ import com.badlogic.gdx.box2d.structs.b2BodyId;
 import com.badlogic.gdx.box2d.structs.b2DebugDraw;
 import com.badlogic.gdx.box2d.structs.b2Polygon;
 import com.badlogic.gdx.box2d.structs.b2ShapeDef;
-import com.badlogic.gdx.box2d.structs.b2Vec2;
 import com.badlogic.gdx.box2d.structs.b2WorldDef;
 import com.badlogic.gdx.box2d.structs.b2WorldId;
 import com.badlogic.gdx.jnigen.runtime.closure.ClosureObject;
@@ -78,22 +77,16 @@ public class Box2dDrawTest {
         canvas.createBufferStrategy(2);
 
         b2DebugDraw draw = b2DefaultDebugDraw();
+        draw.drawShapes(false);
         draw.drawBounds(true);
-
-        draw.DrawPolygonFcn(ClosureObject.fromClosure((vertices, vertexCount, color, context) -> {
-            BufferStrategy bs = canvas.getBufferStrategy();
-            Graphics g = bs.getDrawGraphics();
-
-
-            Polygon polygon = new Polygon();
-            for (int i = 0; i < vertexCount; i++) {
-                b2Vec2 vec2 = vertices.asStackElement(i);
-                polygon.addPoint((int)vec2.x() * 10, (int)vec2.y() * 10);
-            }
-
+        Graphics[] currentFrame = new Graphics[1];
+        draw.DrawBoundsFcn(ClosureObject.fromClosure((bounds, color, context) -> {
+            Graphics g = currentFrame[0];
+            int x = Math.round(bounds.lowerBound().x() * 10);
+            int y = Math.round(bounds.upperBound().y() * 10);
             g.setColor(new Color(color.getIndex()));
-            g.drawPolygon(polygon);
-
+            g.drawRect(canvas.getWidth() / 2 + x, canvas.getHeight() - y,
+                    Math.round(bounds.upperBound().x() * 10) - x, y - Math.round(bounds.lowerBound().y() * 10));
         }));
 
         Timer timer = new Timer(1000 / 60, e -> {
@@ -106,9 +99,13 @@ public class Box2dDrawTest {
             g.setColor(Color.BLACK);
             g.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
 
-            b2World_Draw(worldId, draw.asPointer());
-
-            g.dispose();
+            currentFrame[0] = g;
+            try {
+                b2World_Draw(worldId, draw.asPointer());
+            } finally {
+                currentFrame[0] = null;
+                g.dispose();
+            }
             bs.show();
         });
 

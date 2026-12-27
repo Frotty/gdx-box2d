@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,7 +11,7 @@ import com.badlogic.gdx.box2d.structs.b2ShapeProxy;
 import com.badlogic.gdx.box2d.structs.b2Transform;
 
 /**
- * Input for b2ShapeDistance
+ * Input for b2ComputeShapeDistance
  */
 public final class b2DistanceInput extends Struct {
 
@@ -19,7 +20,7 @@ public final class b2DistanceInput extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(31).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(37).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -123,87 +124,57 @@ public final class b2DistanceInput extends Struct {
     }
 
     /**
-     * The world transform for shape A
+     *  Transform of shape B in shape A's frame, the relative pose B in A (b2InvMulTransforms(
+     * 	 worldA, worldB )). The query is origin independent and runs in frame A.
      */
-    public b2Transform transformA() {
+    public b2Transform transform() {
         return new b2Transform(getPointer() + (144), false);
     }
 
     /**
-     * The world transform for shape A
+     *  Transform of shape B in shape A's frame, the relative pose B in A (b2InvMulTransforms(
+     * 	 worldA, worldB )). The query is origin independent and runs in frame A.
      */
-    public void transformA(b2Transform toSetPtr) {
+    public void transform(b2Transform toSetPtr) {
         toSetPtr.setPointer(getPointer() + (144), 16, this);
     }
 
     /**
-     * The world transform for shape A
+     *  Transform of shape B in shape A's frame, the relative pose B in A (b2InvMulTransforms(
+     * 	 worldA, worldB )). The query is origin independent and runs in frame A.
      */
-    public b2Transform getTransformA() {
+    public b2Transform getTransform() {
         return new b2Transform(getBufPtr().duplicate(144, 16), true);
     }
 
     /**
-     * The world transform for shape A
+     *  Transform of shape B in shape A's frame, the relative pose B in A (b2InvMulTransforms(
+     * 	 worldA, worldB )). The query is origin independent and runs in frame A.
      */
-    public void getTransformA(b2Transform toCopyTo) {
+    public void getTransform(b2Transform toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 144, 16);
     }
 
     /**
-     * The world transform for shape A
+     *  Transform of shape B in shape A's frame, the relative pose B in A (b2InvMulTransforms(
+     * 	 worldA, worldB )). The query is origin independent and runs in frame A.
      */
-    public void setTransformA(b2Transform toCopyFrom) {
+    public void setTransform(b2Transform toCopyFrom) {
         getBufPtr().copyFrom(144, toCopyFrom.getBufPtr(), 0, 16);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public b2Transform transformB() {
-        return new b2Transform(getPointer() + (160), false);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public void transformB(b2Transform toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (160), 16, this);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public b2Transform getTransformB() {
-        return new b2Transform(getBufPtr().duplicate(160, 16), true);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public void getTransformB(b2Transform toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 160, 16);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public void setTransformB(b2Transform toCopyFrom) {
-        getBufPtr().copyFrom(160, toCopyFrom.getBufPtr(), 0, 16);
     }
 
     /**
      * Should the proxy radius be considered?
      */
     public boolean useRadii() {
-        return getBufPtr().getBoolean(176);
+        return getBufPtr().getBoolean(160);
     }
 
     /**
      * Should the proxy radius be considered?
      */
     public void useRadii(boolean useRadii) {
-        getBufPtr().setBoolean(176, useRadii);
+        getBufPtr().setBoolean(160, useRadii);
     }
 
     public static final class b2DistanceInputPointer extends StackElementPointer<b2DistanceInput> {

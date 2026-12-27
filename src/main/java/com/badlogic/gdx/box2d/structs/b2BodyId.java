@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -17,7 +18,7 @@ public final class b2BodyId extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(14).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(17).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

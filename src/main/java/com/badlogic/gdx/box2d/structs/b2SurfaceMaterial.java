@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,7 +9,8 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 
 /**
- * Surface materials allow chain shapes to have per segment surface properties.
+ * The surface material groups together parameters related to the shape surface, which is the 2D
+ * boundary. Surface materials allow chain shapes to have per segment properties.
  * @ingroup shape
  */
 public final class b2SurfaceMaterial extends Struct {
@@ -18,7 +20,7 @@ public final class b2SurfaceMaterial extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(70).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(88).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -113,30 +115,30 @@ public final class b2SurfaceMaterial extends Struct {
      *  User material identifier. This is passed with query results and to friction and restitution
      * 	 combining functions. It is not used internally.
      */
-    public int userMaterialId() {
-        return getBufPtr().getInt(16);
+    public long userMaterialId() {
+        return getBufPtr().getLong(16);
     }
 
     /**
      *  User material identifier. This is passed with query results and to friction and restitution
      * 	 combining functions. It is not used internally.
      */
-    public void userMaterialId(int userMaterialId) {
-        getBufPtr().setInt(16, userMaterialId);
+    public void userMaterialId(long userMaterialId) {
+        getBufPtr().setLong(16, userMaterialId);
     }
 
     /**
      * Custom debug draw color.
      */
     public long customColor() {
-        return getBufPtr().getUInt(20);
+        return getBufPtr().getUInt(24);
     }
 
     /**
      * Custom debug draw color.
      */
     public void customColor(long customColor) {
-        getBufPtr().setUInt(20, customColor);
+        getBufPtr().setUInt(24, customColor);
     }
 
     public static final class b2SurfaceMaterialPointer extends StackElementPointer<b2SurfaceMaterial> {

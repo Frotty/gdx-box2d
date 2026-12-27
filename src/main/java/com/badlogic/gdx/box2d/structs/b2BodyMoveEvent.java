@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,15 +11,14 @@ import com.badlogic.gdx.box2d.structs.b2Transform;
 import com.badlogic.gdx.box2d.structs.b2BodyId;
 
 /**
- * Body move events triggered when a body moves.
- * Triggered when a body moves due to simulation. Not reported for bodies moved by the user.
- * This also has a flag to indicate that the body went to sleep so the application can also
- * sleep that actor/entity/object associated with the body.
- * On the other hand if the flag does not indicate the body went to sleep then the application
- * can treat the actor/entity/object associated with the body as awake.
- * This is an efficient way for an application to update game object transforms rather than
- * calling functions such as b2Body_GetTransform() because this data is delivered as a contiguous array
- * and it is only populated with bodies that have moved.
+ * Body move events triggered when a body moves. Triggered when a body moves due to simulation. Not
+ * reported for bodies moved by the user. This also has a flag to indicate that the body went to
+ * sleep so the application can also sleep that actor/entity/object associated with the body. On
+ * the other hand if the flag does not indicate the body went to sleep then the application can
+ * treat the actor/entity/object associated with the body as awake. This is an efficient way for an
+ * application to update game object transforms rather than calling functions such as
+ * b2Body_GetTransform() because this data is delivered as a contiguous array and it is only
+ * populated with bodies that have moved.
  * @note If sleeping is disabled all dynamic and kinematic bodies will trigger move events.
  */
 public final class b2BodyMoveEvent extends Struct {
@@ -28,7 +28,7 @@ public final class b2BodyMoveEvent extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(15).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(18).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -61,58 +61,100 @@ public final class b2BodyMoveEvent extends Struct {
         ptr.setPointer(this);
     }
 
-    public b2Transform transform() {
-        return new b2Transform(getPointer(), false);
-    }
-
-    public void transform(b2Transform toSetPtr) {
-        toSetPtr.setPointer(getPointer(), 16, this);
-    }
-
-    public b2Transform getTransform() {
-        return new b2Transform(getBufPtr().duplicate(0, 16), true);
-    }
-
-    public void getTransform(b2Transform toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 16);
-    }
-
-    public void setTransform(b2Transform toCopyFrom) {
-        getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 16);
-    }
-
-    public b2BodyId bodyId() {
-        return new b2BodyId(getPointer() + (16), false);
-    }
-
-    public void bodyId(b2BodyId toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (16), 8, this);
-    }
-
-    public b2BodyId getBodyId() {
-        return new b2BodyId(getBufPtr().duplicate(16, 8), true);
-    }
-
-    public void getBodyId(b2BodyId toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 8);
-    }
-
-    public void setBodyId(b2BodyId toCopyFrom) {
-        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
+    /**
+     * The body user data.
+     */
     public VoidPointer userData() {
-        return new VoidPointer(getBufPtr().getNativePointer(24), false);
+        return new VoidPointer(getBufPtr().getNativePointer(0), false);
     }
 
+    /**
+     * The body user data.
+     */
     public void userData(VoidPointer userData) {
-        getBufPtr().setNativePointer(24, userData.getPointer());
+        getBufPtr().setNativePointer(0, userData.getPointer());
     }
 
+    /**
+     * The world transform of the body.
+     */
+    public b2Transform transform() {
+        return new b2Transform(getPointer() + (CHandler.IS_64_BIT ? 8 : 4), false);
+    }
+
+    /**
+     * The world transform of the body.
+     */
+    public void transform(b2Transform toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 8 : 4), 16, this);
+    }
+
+    /**
+     * The world transform of the body.
+     */
+    public b2Transform getTransform() {
+        return new b2Transform(getBufPtr().duplicate(CHandler.IS_64_BIT ? 8 : 4, 16), true);
+    }
+
+    /**
+     * The world transform of the body.
+     */
+    public void getTransform(b2Transform toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 8 : 4, 16);
+    }
+
+    /**
+     * The world transform of the body.
+     */
+    public void setTransform(b2Transform toCopyFrom) {
+        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 8 : 4, toCopyFrom.getBufPtr(), 0, 16);
+    }
+
+    /**
+     * The id of the body that moved.
+     */
+    public b2BodyId bodyId() {
+        return new b2BodyId(getPointer() + (CHandler.IS_64_BIT ? 24 : 20), false);
+    }
+
+    /**
+     * The id of the body that moved.
+     */
+    public void bodyId(b2BodyId toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 24 : 20), 8, this);
+    }
+
+    /**
+     * The id of the body that moved.
+     */
+    public b2BodyId getBodyId() {
+        return new b2BodyId(getBufPtr().duplicate(CHandler.IS_64_BIT ? 24 : 20, 8), true);
+    }
+
+    /**
+     * The id of the body that moved.
+     */
+    public void getBodyId(b2BodyId toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 24 : 20, 8);
+    }
+
+    /**
+     * The id of the body that moved.
+     */
+    public void setBodyId(b2BodyId toCopyFrom) {
+        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 24 : 20, toCopyFrom.getBufPtr(), 0, 8);
+    }
+
+    /**
+     * Did the body fall asleep this time step?
+     */
     public boolean fellAsleep() {
         return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 32 : 28);
     }
 
+    /**
+     * Did the body fall asleep this time step?
+     */
     public void fellAsleep(boolean fellAsleep) {
         getBufPtr().setBoolean(CHandler.IS_64_BIT ? 32 : 28, fellAsleep);
     }

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -7,11 +8,12 @@ import com.badlogic.gdx.jnigen.runtime.pointer.Pointing;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2ShapeId;
+import com.badlogic.gdx.box2d.structs.b2ContactId;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * A hit touch event is generated when two shapes collide with a speed faster than the hit speed threshold.
- * This may be reported for speculative contacts that have a confirmed impulse.
+ * A hit event is generated when two shapes collide with a speed faster than the hit event
+ * threshold. This may be reported for speculative contacts that have a confirmed impulse.
  */
 public final class b2ContactHitEvent extends Struct {
 
@@ -20,7 +22,7 @@ public final class b2ContactHitEvent extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(27).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(32).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -124,97 +126,147 @@ public final class b2ContactHitEvent extends Struct {
     }
 
     /**
-     *  Point where the shapes hit at the beginning of the time step.
-     * 	 This is a mid-point between the two surfaces. It could be at speculative
-     * 	 point where the two shapes were not touching at the beginning of the time step.
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public b2ContactId contactId() {
+        return new b2ContactId(getPointer() + (16), false);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public void contactId(b2ContactId toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (16), 12, this);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public b2ContactId getContactId() {
+        return new b2ContactId(getBufPtr().duplicate(16, 12), true);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public void getContactId(b2ContactId toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 12);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public void setContactId(b2ContactId toCopyFrom) {
+        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 12);
+    }
+
+    /**
+     *  Point where the shapes hit. This is a mid-point between the two surfaces. It could be a
+     * 	 speculative point where the shapes were not touching at the beginning of the time step. The
+     * 	 point is reconstructed after the step, so when both bodies are moving it may trail the
+     * 	 impact by up to one step of motion.
      */
     public b2Vec2 point() {
-        return new b2Vec2(getPointer() + (16), false);
+        return new b2Vec2(getPointer() + (28), false);
     }
 
     /**
-     *  Point where the shapes hit at the beginning of the time step.
-     * 	 This is a mid-point between the two surfaces. It could be at speculative
-     * 	 point where the two shapes were not touching at the beginning of the time step.
+     *  Point where the shapes hit. This is a mid-point between the two surfaces. It could be a
+     * 	 speculative point where the shapes were not touching at the beginning of the time step. The
+     * 	 point is reconstructed after the step, so when both bodies are moving it may trail the
+     * 	 impact by up to one step of motion.
      */
     public void point(b2Vec2 toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (16), 8, this);
+        toSetPtr.setPointer(getPointer() + (28), 8, this);
     }
 
     /**
-     *  Point where the shapes hit at the beginning of the time step.
-     * 	 This is a mid-point between the two surfaces. It could be at speculative
-     * 	 point where the two shapes were not touching at the beginning of the time step.
+     *  Point where the shapes hit. This is a mid-point between the two surfaces. It could be a
+     * 	 speculative point where the shapes were not touching at the beginning of the time step. The
+     * 	 point is reconstructed after the step, so when both bodies are moving it may trail the
+     * 	 impact by up to one step of motion.
      */
     public b2Vec2 getPoint() {
-        return new b2Vec2(getBufPtr().duplicate(16, 8), true);
+        return new b2Vec2(getBufPtr().duplicate(28, 8), true);
     }
 
     /**
-     *  Point where the shapes hit at the beginning of the time step.
-     * 	 This is a mid-point between the two surfaces. It could be at speculative
-     * 	 point where the two shapes were not touching at the beginning of the time step.
+     *  Point where the shapes hit. This is a mid-point between the two surfaces. It could be a
+     * 	 speculative point where the shapes were not touching at the beginning of the time step. The
+     * 	 point is reconstructed after the step, so when both bodies are moving it may trail the
+     * 	 impact by up to one step of motion.
      */
     public void getPoint(b2Vec2 toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 8);
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 28, 8);
     }
 
     /**
-     *  Point where the shapes hit at the beginning of the time step.
-     * 	 This is a mid-point between the two surfaces. It could be at speculative
-     * 	 point where the two shapes were not touching at the beginning of the time step.
+     *  Point where the shapes hit. This is a mid-point between the two surfaces. It could be a
+     * 	 speculative point where the shapes were not touching at the beginning of the time step. The
+     * 	 point is reconstructed after the step, so when both bodies are moving it may trail the
+     * 	 impact by up to one step of motion.
      */
     public void setPoint(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 8);
+        getBufPtr().copyFrom(28, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
      * Normal vector pointing from shape A to shape B
      */
     public b2Vec2 normal() {
-        return new b2Vec2(getPointer() + (24), false);
+        return new b2Vec2(getPointer() + (36), false);
     }
 
     /**
      * Normal vector pointing from shape A to shape B
      */
     public void normal(b2Vec2 toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (24), 8, this);
+        toSetPtr.setPointer(getPointer() + (36), 8, this);
     }
 
     /**
      * Normal vector pointing from shape A to shape B
      */
     public b2Vec2 getNormal() {
-        return new b2Vec2(getBufPtr().duplicate(24, 8), true);
+        return new b2Vec2(getBufPtr().duplicate(36, 8), true);
     }
 
     /**
      * Normal vector pointing from shape A to shape B
      */
     public void getNormal(b2Vec2 toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 24, 8);
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 36, 8);
     }
 
     /**
      * Normal vector pointing from shape A to shape B
      */
     public void setNormal(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(24, toCopyFrom.getBufPtr(), 0, 8);
+        getBufPtr().copyFrom(36, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
      * The speed the shapes are approaching. Always positive. Typically in meters per second.
      */
     public float approachSpeed() {
-        return getBufPtr().getFloat(32);
+        return getBufPtr().getFloat(44);
     }
 
     /**
      * The speed the shapes are approaching. Always positive. Typically in meters per second.
      */
     public void approachSpeed(float approachSpeed) {
-        getBufPtr().setFloat(32, approachSpeed);
+        getBufPtr().setFloat(44, approachSpeed);
     }
 
     public static final class b2ContactHitEventPointer extends StackElementPointer<b2ContactHitEvent> {

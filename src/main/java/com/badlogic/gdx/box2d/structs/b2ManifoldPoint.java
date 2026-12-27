@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,11 +10,10 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * A manifold point is a contact point belonging to a contact manifold.
- * It holds details related to the geometry and dynamics of the contact points.
- * Box2D uses speculative collision so some contact points may be separated.
- * You may use the totalNormalImpulse to determine if there was an interaction during
- * the time step.
+ * A manifold point is a contact point belonging to a contact manifold. It holds details related to
+ * the geometry and dynamics of the contact points. Box2D uses speculative collision so some
+ * contact points may be separated. You may use the totalNormalImpulse to determine if there was an
+ * interaction during the time step.
  */
 public final class b2ManifoldPoint extends Struct {
 
@@ -22,7 +22,7 @@ public final class b2ManifoldPoint extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(41).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(52).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -56,225 +56,203 @@ public final class b2ManifoldPoint extends Struct {
     }
 
     /**
-     *  Location of the contact point in world space. Subject to precision loss at large coordinates.
-     * 	 @note Should only be used for debugging.
+     *  Location of the contact point relative to bodyA's center of mass in world space. This can be
+     * 	 converted to a world point using:
+     * 	 b2Pos worldPointA = b2OffsetPos(b2Body_GetWorldCenter(myBodyIdA), anchorA);
      */
-    public b2Vec2 point() {
+    public b2Vec2 anchorA() {
         return new b2Vec2(getPointer(), false);
     }
 
     /**
-     *  Location of the contact point in world space. Subject to precision loss at large coordinates.
-     * 	 @note Should only be used for debugging.
+     *  Location of the contact point relative to bodyA's center of mass in world space. This can be
+     * 	 converted to a world point using:
+     * 	 b2Pos worldPointA = b2OffsetPos(b2Body_GetWorldCenter(myBodyIdA), anchorA);
      */
-    public void point(b2Vec2 toSetPtr) {
+    public void anchorA(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer(), 8, this);
     }
 
     /**
-     *  Location of the contact point in world space. Subject to precision loss at large coordinates.
-     * 	 @note Should only be used for debugging.
+     *  Location of the contact point relative to bodyA's center of mass in world space. This can be
+     * 	 converted to a world point using:
+     * 	 b2Pos worldPointA = b2OffsetPos(b2Body_GetWorldCenter(myBodyIdA), anchorA);
      */
-    public b2Vec2 getPoint() {
+    public b2Vec2 getAnchorA() {
         return new b2Vec2(getBufPtr().duplicate(0, 8), true);
     }
 
     /**
-     *  Location of the contact point in world space. Subject to precision loss at large coordinates.
-     * 	 @note Should only be used for debugging.
+     *  Location of the contact point relative to bodyA's center of mass in world space. This can be
+     * 	 converted to a world point using:
+     * 	 b2Pos worldPointA = b2OffsetPos(b2Body_GetWorldCenter(myBodyIdA), anchorA);
      */
-    public void getPoint(b2Vec2 toCopyTo) {
+    public void getAnchorA(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
     }
 
     /**
-     *  Location of the contact point in world space. Subject to precision loss at large coordinates.
-     * 	 @note Should only be used for debugging.
+     *  Location of the contact point relative to bodyA's center of mass in world space. This can be
+     * 	 converted to a world point using:
+     * 	 b2Pos worldPointA = b2OffsetPos(b2Body_GetWorldCenter(myBodyIdA), anchorA);
      */
-    public void setPoint(b2Vec2 toCopyFrom) {
+    public void setAnchorA(b2Vec2 toCopyFrom) {
         getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
-     *  Location of the contact point relative to shapeA's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
+     * Similar for body B.
      */
-    public b2Vec2 anchorA() {
+    public b2Vec2 anchorB() {
         return new b2Vec2(getPointer() + (8), false);
     }
 
     /**
-     *  Location of the contact point relative to shapeA's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
+     * Similar for body B.
      */
-    public void anchorA(b2Vec2 toSetPtr) {
+    public void anchorB(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer() + (8), 8, this);
     }
 
     /**
-     *  Location of the contact point relative to shapeA's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
+     * Similar for body B.
      */
-    public b2Vec2 getAnchorA() {
+    public b2Vec2 getAnchorB() {
         return new b2Vec2(getBufPtr().duplicate(8, 8), true);
     }
 
     /**
-     *  Location of the contact point relative to shapeA's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
+     * Similar for body B.
      */
-    public void getAnchorA(b2Vec2 toCopyTo) {
+    public void getAnchorB(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 8, 8);
     }
 
     /**
-     *  Location of the contact point relative to shapeA's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
-     */
-    public void setAnchorA(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     *  Location of the contact point relative to shapeB's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
-     */
-    public b2Vec2 anchorB() {
-        return new b2Vec2(getPointer() + (16), false);
-    }
-
-    /**
-     *  Location of the contact point relative to shapeB's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
-     */
-    public void anchorB(b2Vec2 toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (16), 8, this);
-    }
-
-    /**
-     *  Location of the contact point relative to shapeB's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
-     */
-    public b2Vec2 getAnchorB() {
-        return new b2Vec2(getBufPtr().duplicate(16, 8), true);
-    }
-
-    /**
-     *  Location of the contact point relative to shapeB's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
-     */
-    public void getAnchorB(b2Vec2 toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 8);
-    }
-
-    /**
-     *  Location of the contact point relative to shapeB's origin in world space
-     * 	 @note When used internally to the Box2D solver, this is relative to the body center of mass.
+     * Similar for body B.
      */
     public void setAnchorB(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 8);
+        getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
      * The separation of the contact point, negative if penetrating
      */
     public float separation() {
-        return getBufPtr().getFloat(24);
+        return getBufPtr().getFloat(16);
     }
 
     /**
      * The separation of the contact point, negative if penetrating
      */
     public void separation(float separation) {
-        getBufPtr().setFloat(24, separation);
+        getBufPtr().setFloat(16, separation);
     }
 
     /**
      * The impulse along the manifold normal vector.
      */
     public float normalImpulse() {
-        return getBufPtr().getFloat(28);
+        return getBufPtr().getFloat(20);
     }
 
     /**
      * The impulse along the manifold normal vector.
      */
     public void normalImpulse(float normalImpulse) {
-        getBufPtr().setFloat(28, normalImpulse);
+        getBufPtr().setFloat(20, normalImpulse);
     }
 
     /**
      * The friction impulse
      */
     public float tangentImpulse() {
-        return getBufPtr().getFloat(32);
+        return getBufPtr().getFloat(24);
     }
 
     /**
      * The friction impulse
      */
     public void tangentImpulse(float tangentImpulse) {
-        getBufPtr().setFloat(32, tangentImpulse);
+        getBufPtr().setFloat(24, tangentImpulse);
     }
 
     /**
-     *  The total normal impulse applied across sub-stepping and restitution. This is important
-     * 	 to identify speculative contact points that had an interaction in the time step.
+     *  The total normal impulse applied across sub-stepping and restitution. This is important to
+     * 	 identify speculative contact points that had an interaction in the time step. This includes
+     * 	 the warm starting impulse, the sub-step delta impulse, and the restitution impulse.
      */
     public float totalNormalImpulse() {
+        return getBufPtr().getFloat(28);
+    }
+
+    /**
+     *  The total normal impulse applied across sub-stepping and restitution. This is important to
+     * 	 identify speculative contact points that had an interaction in the time step. This includes
+     * 	 the warm starting impulse, the sub-step delta impulse, and the restitution impulse.
+     */
+    public void totalNormalImpulse(float totalNormalImpulse) {
+        getBufPtr().setFloat(28, totalNormalImpulse);
+    }
+
+    /**
+     *  Relative normal velocity pre-solve. Negative when approaching. This is only computed if hit
+     * 	 events are enabled. It may be computed otherwise as a side effect of SIMD bundling, but that
+     * 	 is not guaranteed.
+     */
+    public float normalVelocity() {
+        return getBufPtr().getFloat(32);
+    }
+
+    /**
+     *  Relative normal velocity pre-solve. Negative when approaching. This is only computed if hit
+     * 	 events are enabled. It may be computed otherwise as a side effect of SIMD bundling, but that
+     * 	 is not guaranteed.
+     */
+    public void normalVelocity(float normalVelocity) {
+        getBufPtr().setFloat(32, normalVelocity);
+    }
+
+    /**
+     * Cached separation used for contact recycling
+     */
+    public float baseSeparation() {
         return getBufPtr().getFloat(36);
     }
 
     /**
-     *  The total normal impulse applied across sub-stepping and restitution. This is important
-     * 	 to identify speculative contact points that had an interaction in the time step.
+     * Cached separation used for contact recycling
      */
-    public void totalNormalImpulse(float totalNormalImpulse) {
-        getBufPtr().setFloat(36, totalNormalImpulse);
-    }
-
-    /**
-     *  Relative normal velocity pre-solve. Used for hit events. If the normal impulse is
-     * 	 zero then there was no hit. Negative means shapes are approaching.
-     */
-    public float normalVelocity() {
-        return getBufPtr().getFloat(40);
-    }
-
-    /**
-     *  Relative normal velocity pre-solve. Used for hit events. If the normal impulse is
-     * 	 zero then there was no hit. Negative means shapes are approaching.
-     */
-    public void normalVelocity(float normalVelocity) {
-        getBufPtr().setFloat(40, normalVelocity);
+    public void baseSeparation(float baseSeparation) {
+        getBufPtr().setFloat(36, baseSeparation);
     }
 
     /**
      * Uniquely identifies a contact point between two shapes
      */
     public char id() {
-        return getBufPtr().getChar(44);
+        return getBufPtr().getChar(40);
     }
 
     /**
      * Uniquely identifies a contact point between two shapes
      */
     public void id(char id) {
-        getBufPtr().setChar(44, id);
+        getBufPtr().setChar(40, id);
     }
 
     /**
      * Did this contact point exist the previous step?
      */
     public boolean persisted() {
-        return getBufPtr().getBoolean(46);
+        return getBufPtr().getBoolean(42);
     }
 
     /**
      * Did this contact point exist the previous step?
      */
     public void persisted(boolean persisted) {
-        getBufPtr().setBoolean(46, persisted);
+        getBufPtr().setBoolean(42, persisted);
     }
 
     public static final class b2ManifoldPointPointer extends StackElementPointer<b2ManifoldPoint> {

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -7,12 +8,12 @@ import com.badlogic.gdx.jnigen.runtime.pointer.Pointing;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2ShapeId;
+import com.badlogic.gdx.box2d.structs.b2ContactId;
 
 /**
- *  An end touch event is generated when two shapes stop touching.
- * 	You will get an end event if you do anything that destroys contacts previous to the last
- * 	world step. These include things like setting the transform, destroying a body
- * 	or shape, or changing a filter or body type.
+ * An end touch event is generated when two shapes stop touching. You will get an end event if you
+ * do anything that destroys contacts previous to the last world step. These include things like
+ * setting the transform, destroying a body or shape, or changing a filter or body type.
  */
 public final class b2ContactEndTouchEvent extends Struct {
 
@@ -21,7 +22,7 @@ public final class b2ContactEndTouchEvent extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(25).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(30).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -56,8 +57,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the first shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public b2ShapeId shapeIdA() {
         return new b2ShapeId(getPointer(), false);
@@ -65,8 +66,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the first shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public void shapeIdA(b2ShapeId toSetPtr) {
         toSetPtr.setPointer(getPointer(), 8, this);
@@ -74,8 +75,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the first shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public b2ShapeId getShapeIdA() {
         return new b2ShapeId(getBufPtr().duplicate(0, 8), true);
@@ -83,8 +84,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the first shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public void getShapeIdA(b2ShapeId toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
@@ -92,8 +93,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the first shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public void setShapeIdA(b2ShapeId toCopyFrom) {
         getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
@@ -101,8 +102,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the second shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public b2ShapeId shapeIdB() {
         return new b2ShapeId(getPointer() + (8), false);
@@ -110,8 +111,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the second shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public void shapeIdB(b2ShapeId toSetPtr) {
         toSetPtr.setPointer(getPointer() + (8), 8, this);
@@ -119,8 +120,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the second shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public b2ShapeId getShapeIdB() {
         return new b2ShapeId(getBufPtr().duplicate(8, 8), true);
@@ -128,8 +129,8 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the second shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public void getShapeIdB(b2ShapeId toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 8, 8);
@@ -137,11 +138,56 @@ public final class b2ContactEndTouchEvent extends Struct {
 
     /**
      *  Id of the second shape
-     * 		@warning this shape may have been destroyed
-     * 		@see b2Shape_IsValid
+     * 	 @warning this shape may have been destroyed
+     * 	 @see b2Shape_IsValid
      */
     public void setShapeIdB(b2ShapeId toCopyFrom) {
         getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public b2ContactId contactId() {
+        return new b2ContactId(getPointer() + (16), false);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public void contactId(b2ContactId toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (16), 12, this);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public b2ContactId getContactId() {
+        return new b2ContactId(getBufPtr().duplicate(16, 12), true);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public void getContactId(b2ContactId toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 12);
+    }
+
+    /**
+     *  Id of the contact.
+     * 	 @warning this contact may have been destroyed
+     * 	 @see b2Contact_IsValid
+     */
+    public void setContactId(b2ContactId toCopyFrom) {
+        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 12);
     }
 
     public static final class b2ContactEndTouchEventPointer extends StackElementPointer<b2ContactEndTouchEvent> {

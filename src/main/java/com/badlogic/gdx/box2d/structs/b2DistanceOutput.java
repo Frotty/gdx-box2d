@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,7 +10,7 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * Output for b2ShapeDistance
+ * Output for b2ComputeShapeDistance
  */
 public final class b2DistanceOutput extends Struct {
 
@@ -18,7 +19,7 @@ public final class b2DistanceOutput extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(33).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(39).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -52,105 +53,105 @@ public final class b2DistanceOutput extends Struct {
     }
 
     /**
-     * Closest point on shapeA
+     * Closest point on shapeA, in shape A's frame
      */
     public b2Vec2 pointA() {
         return new b2Vec2(getPointer(), false);
     }
 
     /**
-     * Closest point on shapeA
+     * Closest point on shapeA, in shape A's frame
      */
     public void pointA(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer(), 8, this);
     }
 
     /**
-     * Closest point on shapeA
+     * Closest point on shapeA, in shape A's frame
      */
     public b2Vec2 getPointA() {
         return new b2Vec2(getBufPtr().duplicate(0, 8), true);
     }
 
     /**
-     * Closest point on shapeA
+     * Closest point on shapeA, in shape A's frame
      */
     public void getPointA(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
     }
 
     /**
-     * Closest point on shapeA
+     * Closest point on shapeA, in shape A's frame
      */
     public void setPointA(b2Vec2 toCopyFrom) {
         getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
-     * Closest point on shapeB
+     * Closest point on shapeB, in shape A's frame
      */
     public b2Vec2 pointB() {
         return new b2Vec2(getPointer() + (8), false);
     }
 
     /**
-     * Closest point on shapeB
+     * Closest point on shapeB, in shape A's frame
      */
     public void pointB(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer() + (8), 8, this);
     }
 
     /**
-     * Closest point on shapeB
+     * Closest point on shapeB, in shape A's frame
      */
     public b2Vec2 getPointB() {
         return new b2Vec2(getBufPtr().duplicate(8, 8), true);
     }
 
     /**
-     * Closest point on shapeB
+     * Closest point on shapeB, in shape A's frame
      */
     public void getPointB(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 8, 8);
     }
 
     /**
-     * Closest point on shapeB
+     * Closest point on shapeB, in shape A's frame
      */
     public void setPointB(b2Vec2 toCopyFrom) {
         getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
-     * Normal vector that points from A to B. Invalid if distance is zero.
+     * A to B normal in shape A's frame. Invalid if distance is zero.
      */
     public b2Vec2 normal() {
         return new b2Vec2(getPointer() + (16), false);
     }
 
     /**
-     * Normal vector that points from A to B. Invalid if distance is zero.
+     * A to B normal in shape A's frame. Invalid if distance is zero.
      */
     public void normal(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer() + (16), 8, this);
     }
 
     /**
-     * Normal vector that points from A to B. Invalid if distance is zero.
+     * A to B normal in shape A's frame. Invalid if distance is zero.
      */
     public b2Vec2 getNormal() {
         return new b2Vec2(getBufPtr().duplicate(16, 8), true);
     }
 
     /**
-     * Normal vector that points from A to B. Invalid if distance is zero.
+     * A to B normal in shape A's frame. Invalid if distance is zero.
      */
     public void getNormal(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 8);
     }
 
     /**
-     * Normal vector that points from A to B. Invalid if distance is zero.
+     * A to B normal in shape A's frame. Invalid if distance is zero.
      */
     public void setNormal(b2Vec2 toCopyFrom) {
         getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 8);

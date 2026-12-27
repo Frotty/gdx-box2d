@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,9 +11,9 @@ import com.badlogic.gdx.box2d.structs.b2ShapeProxy;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * Low level shape cast input in generic form. This allows casting an arbitrary point
- * cloud wrap with a radius. For example, a circle is a single point with a non-zero radius.
- * A capsule is two points with a non-zero radius. A box is four points with a zero radius.
+ * Low level shape cast input in generic form. This allows casting an arbitrary point cloud wrapped
+ * with a radius. For example, a circle is a single point with a non-zero radius. A capsule is two
+ * points with a non-zero radius. A box is four points with a zero radius.
  */
 public final class b2ShapeCastInput extends Struct {
 
@@ -21,7 +22,7 @@ public final class b2ShapeCastInput extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(62).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(80).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -139,14 +140,16 @@ public final class b2ShapeCastInput extends Struct {
     }
 
     /**
-     * Allow shape cast to encroach when initially touching. This only works if the radius is greater than zero.
+     *  Allow shape cast to encroach when initially touching. This only works if the radius is
+     * 	 greater than zero.
      */
     public boolean canEncroach() {
         return getBufPtr().getBoolean(84);
     }
 
     /**
-     * Allow shape cast to encroach when initially touching. This only works if the radius is greater than zero.
+     *  Allow shape cast to encroach when initially touching. This only works if the radius is
+     * 	 greater than zero.
      */
     public void canEncroach(boolean canEncroach) {
         getBufPtr().setBoolean(84, canEncroach);

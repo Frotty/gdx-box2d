@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.enums;
 
 import com.badlogic.gdx.jnigen.runtime.pointer.EnumPointer;
@@ -8,20 +9,48 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 /**
  * Joint type enumeration
  *
- * This is useful because all joint types use b2JointId and sometimes you
- * want to get the type of a joint.
+ * This is useful because all joint types use b2JointId and sometimes you want to get the type of a
+ * joint.
  * @ingroup joint
  */
 public enum b2JointType implements CEnum {
 
+    /**
+     * constrain the distance between two points
+     */
     b2_distanceJoint(0),
+    /**
+     * filter collision between two bodies
+     */
     b2_filterJoint(1),
+    /**
+     * fully control the movement of a body
+     */
     b2_motorJoint(2),
-    b2_mouseJoint(3),
-    b2_prismaticJoint(4),
-    b2_revoluteJoint(5),
-    b2_weldJoint(6),
-    b2_wheelJoint(7);
+    /**
+     * control the movement of the dynamic character mover
+     */
+    b2_moverJoint(3),
+    /**
+     * ground interaction for the dynamic character mover
+     */
+    b2_pogoJoint(4),
+    /**
+     * slide along an axis
+     */
+    b2_prismaticJoint(5),
+    /**
+     * rotate around a pivot
+     */
+    b2_revoluteJoint(6),
+    /**
+     * bring two bodies together with some flex
+     */
+    b2_weldJoint(7),
+    /**
+     * wheel spins with shock absorber
+     */
+    b2_wheelJoint(8);
 
     private static final int __size = 4;
 
@@ -48,14 +77,16 @@ public enum b2JointType implements CEnum {
             case 2:
                 return b2_motorJoint;
             case 3:
-                return b2_mouseJoint;
+                return b2_moverJoint;
             case 4:
-                return b2_prismaticJoint;
+                return b2_pogoJoint;
             case 5:
-                return b2_revoluteJoint;
+                return b2_prismaticJoint;
             case 6:
-                return b2_weldJoint;
+                return b2_revoluteJoint;
             case 7:
+                return b2_weldJoint;
+            case 8:
                 return b2_wheelJoint;
             default:
                 throw new IllegalArgumentException("Index " + index + " does not exist.");

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,9 +10,8 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2BodyMoveEvent;
 
 /**
- * Body events are buffered in the Box2D world and are available
- * as event arrays after the time step is complete.
- * Note: this data becomes invalid if bodies are destroyed
+ * Body events are buffered in the Box2D world and are available as event arrays after the time
+ * step is complete. Note: this data becomes invalid if bodies are destroyed
  */
 public final class b2BodyEvents extends Struct {
 
@@ -20,7 +20,7 @@ public final class b2BodyEvents extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(13).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(16).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

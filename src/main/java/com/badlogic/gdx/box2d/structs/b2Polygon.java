@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,12 +10,11 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * A solid convex polygon. It is assumed that the interior of the polygon is to
- * the left of each edge.
- * Polygons have a maximum number of vertices equal to B2_MAX_POLYGON_VERTICES.
- * In most cases you should not need many vertices for a convex polygon.
- * @warning DO NOT fill this out manually, instead use a helper function like
- * b2MakePolygon or b2MakeBox.
+ * A solid convex polygon. It is assumed that the interior of the polygon is to the left of each
+ * edge. Polygons have a maximum number of vertices equal to B2_MAX_POLYGON_VERTICES. In most cases
+ * you should not need many vertices for a convex polygon.
+ * @warning DO NOT fill this out manually, instead use a helper function like b2MakePolygon or
+ * b2MakeBox.
  */
 public final class b2Polygon extends Struct {
 
@@ -23,7 +23,7 @@ public final class b2Polygon extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(49).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(62).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

@@ -8,11 +8,12 @@ public class Box2dUtils {
 
     public static Color box2dColorToGDXColor(b2HexColor b2Color) {
         Color c = new Color();
-        Color.argb8888ToColor(c, b2Color.getIndex());
+        box2dColorToGDXColor(c, b2Color);
         return c;
     }
 
     public static void box2dColorToGDXColor(Color color, b2HexColor b2Color) {
-        Color.argb8888ToColor(color, b2Color.getIndex());
+        // b2HexColor stores RGB without an alpha channel.
+        Color.argb8888ToColor(color, 0xff000000 | b2Color.getIndex());
     }
 }

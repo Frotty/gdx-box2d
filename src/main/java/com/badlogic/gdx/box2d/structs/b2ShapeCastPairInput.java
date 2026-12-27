@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -11,7 +12,7 @@ import com.badlogic.gdx.box2d.structs.b2Transform;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * Input parameters for b2ShapeCast
+ * Input parameters for b2CastShape
  */
 public final class b2ShapeCastPairInput extends Struct {
 
@@ -20,7 +21,7 @@ public final class b2ShapeCastPairInput extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(63).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(81).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -124,136 +125,101 @@ public final class b2ShapeCastPairInput extends Struct {
     }
 
     /**
-     * The world transform for shape A
+     * Transform of shape B in shape A's frame, the relative pose B in A
      */
-    public b2Transform transformA() {
+    public b2Transform transform() {
         return new b2Transform(getPointer() + (144), false);
     }
 
     /**
-     * The world transform for shape A
+     * Transform of shape B in shape A's frame, the relative pose B in A
      */
-    public void transformA(b2Transform toSetPtr) {
+    public void transform(b2Transform toSetPtr) {
         toSetPtr.setPointer(getPointer() + (144), 16, this);
     }
 
     /**
-     * The world transform for shape A
+     * Transform of shape B in shape A's frame, the relative pose B in A
      */
-    public b2Transform getTransformA() {
+    public b2Transform getTransform() {
         return new b2Transform(getBufPtr().duplicate(144, 16), true);
     }
 
     /**
-     * The world transform for shape A
+     * Transform of shape B in shape A's frame, the relative pose B in A
      */
-    public void getTransformA(b2Transform toCopyTo) {
+    public void getTransform(b2Transform toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 144, 16);
     }
 
     /**
-     * The world transform for shape A
+     * Transform of shape B in shape A's frame, the relative pose B in A
      */
-    public void setTransformA(b2Transform toCopyFrom) {
+    public void setTransform(b2Transform toCopyFrom) {
         getBufPtr().copyFrom(144, toCopyFrom.getBufPtr(), 0, 16);
     }
 
     /**
-     * The world transform for shape B
-     */
-    public b2Transform transformB() {
-        return new b2Transform(getPointer() + (160), false);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public void transformB(b2Transform toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (160), 16, this);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public b2Transform getTransformB() {
-        return new b2Transform(getBufPtr().duplicate(160, 16), true);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public void getTransformB(b2Transform toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 160, 16);
-    }
-
-    /**
-     * The world transform for shape B
-     */
-    public void setTransformB(b2Transform toCopyFrom) {
-        getBufPtr().copyFrom(160, toCopyFrom.getBufPtr(), 0, 16);
-    }
-
-    /**
-     * The translation of shape B
+     * The translation of shape B, in A's frame
      */
     public b2Vec2 translationB() {
-        return new b2Vec2(getPointer() + (176), false);
+        return new b2Vec2(getPointer() + (160), false);
     }
 
     /**
-     * The translation of shape B
+     * The translation of shape B, in A's frame
      */
     public void translationB(b2Vec2 toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (176), 8, this);
+        toSetPtr.setPointer(getPointer() + (160), 8, this);
     }
 
     /**
-     * The translation of shape B
+     * The translation of shape B, in A's frame
      */
     public b2Vec2 getTranslationB() {
-        return new b2Vec2(getBufPtr().duplicate(176, 8), true);
+        return new b2Vec2(getBufPtr().duplicate(160, 8), true);
     }
 
     /**
-     * The translation of shape B
+     * The translation of shape B, in A's frame
      */
     public void getTranslationB(b2Vec2 toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 176, 8);
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 160, 8);
     }
 
     /**
-     * The translation of shape B
+     * The translation of shape B, in A's frame
      */
     public void setTranslationB(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(176, toCopyFrom.getBufPtr(), 0, 8);
+        getBufPtr().copyFrom(160, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
      * The fraction of the translation to consider, typically 1
      */
     public float maxFraction() {
-        return getBufPtr().getFloat(184);
+        return getBufPtr().getFloat(168);
     }
 
     /**
      * The fraction of the translation to consider, typically 1
      */
     public void maxFraction(float maxFraction) {
-        getBufPtr().setFloat(184, maxFraction);
+        getBufPtr().setFloat(168, maxFraction);
     }
 
     /**
      * Allows shapes with a radius to move slightly closer if already touching
      */
     public boolean canEncroach() {
-        return getBufPtr().getBoolean(188);
+        return getBufPtr().getBoolean(172);
     }
 
     /**
      * Allows shapes with a radius to move slightly closer if already touching
      */
     public void canEncroach(boolean canEncroach) {
-        getBufPtr().setBoolean(188, canEncroach);
+        getBufPtr().setBoolean(172, canEncroach);
     }
 
     public static final class b2ShapeCastPairInputPointer extends StackElementPointer<b2ShapeCastPairInput> {

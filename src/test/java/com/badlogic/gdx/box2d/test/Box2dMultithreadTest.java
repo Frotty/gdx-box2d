@@ -14,24 +14,20 @@ import com.badlogic.gdx.jnigen.runtime.closure.ClosureObject;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static com.badlogic.gdx.box2d.Box2d.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class Box2dMultithreadTest {
 
-    private static final int e_maxTasks = 128;
     private static final int e_columns = 10;
     private static final int e_rows = 10;
     private static final int e_count = e_columns * e_rows;
@@ -39,52 +35,22 @@ public class Box2dMultithreadTest {
     public static void tiltedStacks(int testIndex, int workerCount, b2Vec2[][] finalPositions, b2Rot[][] finalRotations) {
 
         AtomicInteger taskCount = new AtomicInteger(0);
-        HashMap<Long, List<Future<Void>>> userTasks = new HashMap<>();
-        ConcurrentHashMap<Long, Integer> threadToWorkerIndex = new ConcurrentHashMap<>();
+        AtomicInteger completed = new AtomicInteger();
+        HashMap<Long, Future<?>> userTasks = new HashMap<>();
+        ExecutorService executor = Executors.newFixedThreadPool(workerCount);
 
-        AtomicInteger nextWorkerIndex = new AtomicInteger(0);
-        ThreadFactory threadFactory = r -> {
-            Thread thread = new Thread(r);
-            threadToWorkerIndex.put(thread.getId(), nextWorkerIndex.getAndIncrement());
-            return thread;
-        };
-
-        ExecutorService executor = Executors.newFixedThreadPool(workerCount, threadFactory);
-
-        ClosureObject<Box2d.b2EnqueueTaskCallback> enqueueTask = ClosureObject.fromClosure((box2dTask, itemCount, minRange, box2dContext, userContext) -> {
-            if (taskCount.get() < e_maxTasks) {
-
-                int numTasks = Math.min(workerCount, (itemCount + minRange - 1) / minRange);
-                int baseItemsPerTask = itemCount / numTasks;
-                int remainingItems = itemCount % numTasks;
-
-                List<Future<Void>> tasks = new ArrayList<>(numTasks);
-
-                for (int i = 0; i < numTasks; i++) {
-                    int start = i * baseItemsPerTask + Math.min(i, remainingItems);
-                    int end = (i + 1) * baseItemsPerTask + Math.min(i + 1, remainingItems);
-
-                    tasks.add(executor.submit(() -> {
-                        box2dTask.getClosure().b2TaskCallback_call(start, end, threadToWorkerIndex.get(Thread.currentThread().getId()), box2dContext);
-                        return null;
-                    }));
-                }
-
-                VoidPointer voidPointer = new VoidPointer(taskCount.incrementAndGet(), false);
-
-                userTasks.put(voidPointer.getPointer(), tasks);
-                return voidPointer;
-            } else {
-                box2dTask.getClosure().b2TaskCallback_call(0, itemCount, 0, box2dContext);
-                return VoidPointer.NULL;
-            }
+        ClosureObject<Box2d.b2EnqueueTaskCallbackFcn> enqueueTask = ClosureObject.fromClosure((task, context, userContext) -> {
+            long handle = taskCount.incrementAndGet();
+            userTasks.put(handle, executor.submit(() -> {
+                task.getClosure().b2TaskCallbackFcn_call(context);
+                completed.incrementAndGet();
+            }));
+            return new VoidPointer(handle, false);
         });
 
-        ClosureObject<Box2d.b2FinishTaskCallback> finishTask = ClosureObject.fromClosure((userTask, userContext) -> {
+        ClosureObject<Box2d.b2FinishTaskCallbackFcn> finishTask = ClosureObject.fromClosure((userTask, userContext) -> {
             try {
-                for (Future<Void> task : userTasks.get(userTask.getPointer())) {
-                    task.get();
-                }
+                userTasks.remove(userTask.getPointer()).get();
             } catch (InterruptedException | ExecutionException e) {
                 throw new RuntimeException(e);
             }
@@ -97,6 +63,26 @@ public class Box2dMultithreadTest {
         worldDef.enableSleep(false);
 
         b2WorldId worldId = b2CreateWorld(worldDef.asPointer());
+        try {
+            simulate(testIndex, worldId, finalPositions, finalRotations);
+            assertTrue(userTasks.isEmpty(), "Each non-null task handle needs a finish callback");
+            if (workerCount > 1) assertTrue(taskCount.get() > 0, "Expected custom task submissions");
+            assertEquals(taskCount.get(), completed.get());
+        } finally {
+            executor.shutdown();
+            try {
+                if (!executor.awaitTermination(5, TimeUnit.SECONDS)) executor.shutdownNow();
+            } catch (InterruptedException e) {
+                executor.shutdownNow();
+                Thread.currentThread().interrupt();
+            }
+            b2DestroyWorld(worldId);
+            finishTask.free();
+            enqueueTask.free();
+        }
+    }
+
+    private static void simulate(int testIndex, b2WorldId worldId, b2Vec2[][] finalPositions, b2Rot[][] finalRotations) {
         b2BodyId[] bodies = new b2BodyId[e_count];
 
         {
@@ -138,7 +124,6 @@ public class Box2dMultithreadTest {
         int subStepCount = 3;
         for (int i = 0; i < 100; ++i) {
             b2World_Step(worldId, timeStep, subStepCount);
-            taskCount.set(0);
         }
 
         for (int i = 0; i < e_count; ++i) {
@@ -146,19 +131,6 @@ public class Box2dMultithreadTest {
             finalRotations[testIndex][i] = b2Body_GetRotation(bodies[i]);
         }
 
-        b2DestroyWorld(worldId);
-
-        executor.shutdown();
-        try {
-            if (!executor.awaitTermination(5, TimeUnit.SECONDS)) {
-                executor.shutdownNow();
-            }
-        } catch (InterruptedException e) {
-            executor.shutdownNow();
-        }
-
-        finishTask.free();
-        enqueueTask.free();
     }
 
     // Test multithreaded determinism

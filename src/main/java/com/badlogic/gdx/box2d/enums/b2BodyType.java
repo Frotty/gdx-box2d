@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.enums;
 
 import com.badlogic.gdx.jnigen.runtime.pointer.EnumPointer;
@@ -6,8 +7,8 @@ import com.badlogic.gdx.jnigen.runtime.CHandler;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 
 /**
- * The body simulation type.
- * Each body is one of these three types. The type determines how the body behaves in the simulation.
+ * The body simulation type. Each body is one of these three types. The type determines how the
+ * body behaves in the simulation.
  * @ingroup body
  */
 public enum b2BodyType implements CEnum {

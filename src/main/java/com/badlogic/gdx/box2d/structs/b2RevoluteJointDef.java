@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -6,21 +7,11 @@ import com.badlogic.gdx.jnigen.runtime.pointer.StackElementPointer;
 import com.badlogic.gdx.jnigen.runtime.pointer.Pointing;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
-import com.badlogic.gdx.box2d.structs.b2BodyId;
-import com.badlogic.gdx.box2d.structs.b2Vec2;
+import com.badlogic.gdx.box2d.structs.b2JointDef;
 
 /**
- * Revolute joint definition
- *
- * This requires defining an anchor point where the bodies are joined.
- * The definition uses local anchor points so that the
- * initial configuration can violate the constraint slightly. You also need to
- * specify the initial relative angle for joint limits. This helps when saving
- * and loading a game.
- * The local anchor points are measured from the body's origin
- * rather than the center of mass because:
- * 1. you might not know where the center of mass will be
- * 2. if you add/remove shapes from a body and recompute the mass, the joints will be broken
+ * Revolute joint definition A point on body B is fixed to a point on body A. Allows relative
+ * rotation.
  * @ingroup revolute_joint
  */
 public final class b2RevoluteJointDef extends Struct {
@@ -30,7 +21,7 @@ public final class b2RevoluteJointDef extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(55).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(73).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -64,357 +55,192 @@ public final class b2RevoluteJointDef extends Struct {
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public b2BodyId bodyIdA() {
-        return new b2BodyId(getPointer(), false);
+    public b2JointDef base() {
+        return new b2JointDef(getPointer(), false);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public void bodyIdA(b2BodyId toSetPtr) {
-        toSetPtr.setPointer(getPointer(), 8, this);
+    public void base(b2JointDef toSetPtr) {
+        toSetPtr.setPointer(getPointer(), CHandler.IS_64_BIT ? 80 : 76, this);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public b2BodyId getBodyIdA() {
-        return new b2BodyId(getBufPtr().duplicate(0, 8), true);
+    public b2JointDef getBase() {
+        return new b2JointDef(getBufPtr().duplicate(0, CHandler.IS_64_BIT ? 80 : 76), true);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public void getBodyIdA(b2BodyId toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
+    public void getBase(b2JointDef toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public void setBodyIdA(b2BodyId toCopyFrom) {
-        getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
+    public void setBase(b2JointDef toCopyFrom) {
+        getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
-     * The second attached body
-     */
-    public b2BodyId bodyIdB() {
-        return new b2BodyId(getPointer() + (8), false);
-    }
-
-    /**
-     * The second attached body
-     */
-    public void bodyIdB(b2BodyId toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (8), 8, this);
-    }
-
-    /**
-     * The second attached body
-     */
-    public b2BodyId getBodyIdB() {
-        return new b2BodyId(getBufPtr().duplicate(8, 8), true);
-    }
-
-    /**
-     * The second attached body
-     */
-    public void getBodyIdB(b2BodyId toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 8, 8);
-    }
-
-    /**
-     * The second attached body
-     */
-    public void setBodyIdB(b2BodyId toCopyFrom) {
-        getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     * The local anchor point relative to bodyA's origin
-     */
-    public b2Vec2 localAnchorA() {
-        return new b2Vec2(getPointer() + (16), false);
-    }
-
-    /**
-     * The local anchor point relative to bodyA's origin
-     */
-    public void localAnchorA(b2Vec2 toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (16), 8, this);
-    }
-
-    /**
-     * The local anchor point relative to bodyA's origin
-     */
-    public b2Vec2 getLocalAnchorA() {
-        return new b2Vec2(getBufPtr().duplicate(16, 8), true);
-    }
-
-    /**
-     * The local anchor point relative to bodyA's origin
-     */
-    public void getLocalAnchorA(b2Vec2 toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 8);
-    }
-
-    /**
-     * The local anchor point relative to bodyA's origin
-     */
-    public void setLocalAnchorA(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     * The local anchor point relative to bodyB's origin
-     */
-    public b2Vec2 localAnchorB() {
-        return new b2Vec2(getPointer() + (24), false);
-    }
-
-    /**
-     * The local anchor point relative to bodyB's origin
-     */
-    public void localAnchorB(b2Vec2 toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (24), 8, this);
-    }
-
-    /**
-     * The local anchor point relative to bodyB's origin
-     */
-    public b2Vec2 getLocalAnchorB() {
-        return new b2Vec2(getBufPtr().duplicate(24, 8), true);
-    }
-
-    /**
-     * The local anchor point relative to bodyB's origin
-     */
-    public void getLocalAnchorB(b2Vec2 toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 24, 8);
-    }
-
-    /**
-     * The local anchor point relative to bodyB's origin
-     */
-    public void setLocalAnchorB(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(24, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     *  The bodyB angle minus bodyA angle in the reference state (radians).
-     * 	 This defines the zero angle for the joint limit.
-     */
-    public float referenceAngle() {
-        return getBufPtr().getFloat(32);
-    }
-
-    /**
-     *  The bodyB angle minus bodyA angle in the reference state (radians).
-     * 	 This defines the zero angle for the joint limit.
-     */
-    public void referenceAngle(float referenceAngle) {
-        getBufPtr().setFloat(32, referenceAngle);
-    }
-
-    /**
-     *  The target angle for the joint in radians. The spring-damper will drive
-     * 	 to this angle.
+     * The target angle for the joint in radians. The spring-damper will drive to this angle.
      */
     public float targetAngle() {
-        return getBufPtr().getFloat(36);
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
-     *  The target angle for the joint in radians. The spring-damper will drive
-     * 	 to this angle.
+     * The target angle for the joint in radians. The spring-damper will drive to this angle.
      */
     public void targetAngle(float targetAngle) {
-        getBufPtr().setFloat(36, targetAngle);
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 80 : 76, targetAngle);
     }
 
     /**
      * Enable a rotational spring on the revolute hinge axis
      */
     public boolean enableSpring() {
-        return getBufPtr().getBoolean(40);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 84 : 80);
     }
 
     /**
      * Enable a rotational spring on the revolute hinge axis
      */
     public void enableSpring(boolean enableSpring) {
-        getBufPtr().setBoolean(40, enableSpring);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 84 : 80, enableSpring);
     }
 
     /**
      * The spring stiffness Hertz, cycles per second
      */
     public float hertz() {
-        return getBufPtr().getFloat(44);
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 88 : 84);
     }
 
     /**
      * The spring stiffness Hertz, cycles per second
      */
     public void hertz(float hertz) {
-        getBufPtr().setFloat(44, hertz);
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 88 : 84, hertz);
     }
 
     /**
      * The spring damping ratio, non-dimensional
      */
     public float dampingRatio() {
-        return getBufPtr().getFloat(48);
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 92 : 88);
     }
 
     /**
      * The spring damping ratio, non-dimensional
      */
     public void dampingRatio(float dampingRatio) {
-        getBufPtr().setFloat(48, dampingRatio);
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 92 : 88, dampingRatio);
     }
 
     /**
      * A flag to enable joint limits
      */
     public boolean enableLimit() {
-        return getBufPtr().getBoolean(52);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 96 : 92);
     }
 
     /**
      * A flag to enable joint limits
      */
     public void enableLimit(boolean enableLimit) {
-        getBufPtr().setBoolean(52, enableLimit);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 96 : 92, enableLimit);
     }
 
     /**
      * The lower angle for the joint limit in radians. Minimum of -0.99*pi radians.
      */
     public float lowerAngle() {
-        return getBufPtr().getFloat(56);
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 100 : 96);
     }
 
     /**
      * The lower angle for the joint limit in radians. Minimum of -0.99*pi radians.
      */
     public void lowerAngle(float lowerAngle) {
-        getBufPtr().setFloat(56, lowerAngle);
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 100 : 96, lowerAngle);
     }
 
     /**
      * The upper angle for the joint limit in radians. Maximum of 0.99*pi radians.
      */
     public float upperAngle() {
-        return getBufPtr().getFloat(60);
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 104 : 100);
     }
 
     /**
      * The upper angle for the joint limit in radians. Maximum of 0.99*pi radians.
      */
     public void upperAngle(float upperAngle) {
-        getBufPtr().setFloat(60, upperAngle);
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 104 : 100, upperAngle);
     }
 
     /**
      * A flag to enable the joint motor
      */
     public boolean enableMotor() {
-        return getBufPtr().getBoolean(64);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 108 : 104);
     }
 
     /**
      * A flag to enable the joint motor
      */
     public void enableMotor(boolean enableMotor) {
-        getBufPtr().setBoolean(64, enableMotor);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 108 : 104, enableMotor);
     }
 
     /**
      * The maximum motor torque, typically in newton-meters
      */
     public float maxMotorTorque() {
-        return getBufPtr().getFloat(68);
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 112 : 108);
     }
 
     /**
      * The maximum motor torque, typically in newton-meters
      */
     public void maxMotorTorque(float maxMotorTorque) {
-        getBufPtr().setFloat(68, maxMotorTorque);
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 112 : 108, maxMotorTorque);
     }
 
     /**
      * The desired motor speed in radians per second
      */
     public float motorSpeed() {
-        return getBufPtr().getFloat(72);
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 116 : 112);
     }
 
     /**
      * The desired motor speed in radians per second
      */
     public void motorSpeed(float motorSpeed) {
-        getBufPtr().setFloat(72, motorSpeed);
-    }
-
-    /**
-     * Scale the debug draw
-     */
-    public float drawSize() {
-        return getBufPtr().getFloat(76);
-    }
-
-    /**
-     * Scale the debug draw
-     */
-    public void drawSize(float drawSize) {
-        getBufPtr().setFloat(76, drawSize);
-    }
-
-    /**
-     * Set this flag to true if the attached bodies should collide
-     */
-    public boolean collideConnected() {
-        return getBufPtr().getBoolean(80);
-    }
-
-    /**
-     * Set this flag to true if the attached bodies should collide
-     */
-    public void collideConnected(boolean collideConnected) {
-        getBufPtr().setBoolean(80, collideConnected);
-    }
-
-    /**
-     * User data pointer
-     */
-    public VoidPointer userData() {
-        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 88 : 84), false);
-    }
-
-    /**
-     * User data pointer
-     */
-    public void userData(VoidPointer userData) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 88 : 84, userData.getPointer());
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 116 : 112, motorSpeed);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public int internalValue() {
-        return getBufPtr().getInt(CHandler.IS_64_BIT ? 96 : 88);
+        return getBufPtr().getInt(CHandler.IS_64_BIT ? 120 : 116);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public void internalValue(int internalValue) {
-        getBufPtr().setInt(CHandler.IS_64_BIT ? 96 : 88, internalValue);
+        getBufPtr().setInt(CHandler.IS_64_BIT ? 120 : 116, internalValue);
     }
 
     public static final class b2RevoluteJointDefPointer extends StackElementPointer<b2RevoluteJointDef> {

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,8 +9,8 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 
 /**
- * This is used to filter collision on shapes. It affects shape-vs-shape collision
- * and shape-versus-query collision (such as b2World_CastRay).
+ * This is used to filter collision on shapes. It affects shape-vs-shape collision and
+ * shape-versus-query collision (such as b2World_CastRay).
  * @ingroup shape
  */
 public final class b2Filter extends Struct {
@@ -19,7 +20,7 @@ public final class b2Filter extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(36).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(42).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -89,10 +90,9 @@ public final class b2Filter extends Struct {
     }
 
     /**
-     *  The collision mask bits. This states the categories that this
-     * 	 shape would accept for collision.
-     * 	 For example, you may want your player to only collide with static objects
-     * 	 and other players.
+     *  The collision mask bits. This states the categories that this shape would accept for
+     * 	 collision. For example, you may want your player to only collide with static objects and
+     * 	 other players.
      * 	 @code{.c}
      * 	 maskBits = Static | Player;
      * 	 @endcode
@@ -102,10 +102,9 @@ public final class b2Filter extends Struct {
     }
 
     /**
-     *  The collision mask bits. This states the categories that this
-     * 	 shape would accept for collision.
-     * 	 For example, you may want your player to only collide with static objects
-     * 	 and other players.
+     *  The collision mask bits. This states the categories that this shape would accept for
+     * 	 collision. For example, you may want your player to only collide with static objects and
+     * 	 other players.
      * 	 @code{.c}
      * 	 maskBits = Static | Player;
      * 	 @endcode
@@ -115,24 +114,22 @@ public final class b2Filter extends Struct {
     }
 
     /**
-     *  Collision groups allow a certain group of objects to never collide (negative)
-     * 	 or always collide (positive). A group index of zero has no effect. Non-zero group filtering
-     * 	 always wins against the mask bits.
-     * 	 For example, you may want ragdolls to collide with other ragdolls but you don't want
-     * 	 ragdoll self-collision. In this case you would give each ragdoll a unique negative group index
-     * 	 and apply that group index to all shapes on the ragdoll.
+     *  Collision groups allow a certain group of objects to never collide (negative) or always
+     * 	 collide (positive). A group index of zero has no effect. Non-zero group filtering always
+     * 	 wins against the mask bits. For example, you may want ragdolls to collide with other
+     * 	 ragdolls but you don't want ragdoll self-collision. In this case you would give each ragdoll
+     * 	 a unique negative group index and apply that group index to all shapes on the ragdoll.
      */
     public int groupIndex() {
         return getBufPtr().getInt(16);
     }
 
     /**
-     *  Collision groups allow a certain group of objects to never collide (negative)
-     * 	 or always collide (positive). A group index of zero has no effect. Non-zero group filtering
-     * 	 always wins against the mask bits.
-     * 	 For example, you may want ragdolls to collide with other ragdolls but you don't want
-     * 	 ragdoll self-collision. In this case you would give each ragdoll a unique negative group index
-     * 	 and apply that group index to all shapes on the ragdoll.
+     *  Collision groups allow a certain group of objects to never collide (negative) or always
+     * 	 collide (positive). A group index of zero has no effect. Non-zero group filtering always
+     * 	 wins against the mask bits. For example, you may want ragdolls to collide with other
+     * 	 ragdolls but you don't want ragdoll self-collision. In this case you would give each ragdoll
+     * 	 a unique negative group index and apply that group index to all shapes on the ragdoll.
      */
     public void groupIndex(int groupIndex) {
         getBufPtr().setInt(16, groupIndex);

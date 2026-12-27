@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -6,13 +7,12 @@ import com.badlogic.gdx.jnigen.runtime.pointer.StackElementPointer;
 import com.badlogic.gdx.jnigen.runtime.pointer.Pointing;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
-import com.badlogic.gdx.box2d.structs.b2BodyId;
+import com.badlogic.gdx.box2d.structs.b2JointDef;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * A motor joint is used to control the relative motion between two bodies
- *
- * A typical usage is to control the movement of a dynamic body with respect to the ground.
+ * A motor joint is used to control the relative velocity and/or transform between two bodies. With
+ * a velocity of zero this acts like top-down friction.
  * @ingroup motor_joint
  */
 public final class b2MotorJointDef extends Struct {
@@ -22,7 +22,7 @@ public final class b2MotorJointDef extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(44).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(56).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -56,206 +56,213 @@ public final class b2MotorJointDef extends Struct {
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public b2BodyId bodyIdA() {
-        return new b2BodyId(getPointer(), false);
+    public b2JointDef base() {
+        return new b2JointDef(getPointer(), false);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public void bodyIdA(b2BodyId toSetPtr) {
-        toSetPtr.setPointer(getPointer(), 8, this);
+    public void base(b2JointDef toSetPtr) {
+        toSetPtr.setPointer(getPointer(), CHandler.IS_64_BIT ? 80 : 76, this);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public b2BodyId getBodyIdA() {
-        return new b2BodyId(getBufPtr().duplicate(0, 8), true);
+    public b2JointDef getBase() {
+        return new b2JointDef(getBufPtr().duplicate(0, CHandler.IS_64_BIT ? 80 : 76), true);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public void getBodyIdA(b2BodyId toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
+    public void getBase(b2JointDef toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
-     * The first attached body
+     * Base joint definition
      */
-    public void setBodyIdA(b2BodyId toCopyFrom) {
-        getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
+    public void setBase(b2JointDef toCopyFrom) {
+        getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, CHandler.IS_64_BIT ? 80 : 76);
     }
 
     /**
-     * The second attached body
+     * The desired linear velocity
      */
-    public b2BodyId bodyIdB() {
-        return new b2BodyId(getPointer() + (8), false);
+    public b2Vec2 linearVelocity() {
+        return new b2Vec2(getPointer() + (CHandler.IS_64_BIT ? 80 : 76), false);
     }
 
     /**
-     * The second attached body
+     * The desired linear velocity
      */
-    public void bodyIdB(b2BodyId toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (8), 8, this);
+    public void linearVelocity(b2Vec2 toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 80 : 76), 8, this);
     }
 
     /**
-     * The second attached body
+     * The desired linear velocity
      */
-    public b2BodyId getBodyIdB() {
-        return new b2BodyId(getBufPtr().duplicate(8, 8), true);
+    public b2Vec2 getLinearVelocity() {
+        return new b2Vec2(getBufPtr().duplicate(CHandler.IS_64_BIT ? 80 : 76, 8), true);
     }
 
     /**
-     * The second attached body
+     * The desired linear velocity
      */
-    public void getBodyIdB(b2BodyId toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 8, 8);
+    public void getLinearVelocity(b2Vec2 toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 80 : 76, 8);
     }
 
     /**
-     * The second attached body
+     * The desired linear velocity
      */
-    public void setBodyIdB(b2BodyId toCopyFrom) {
-        getBufPtr().copyFrom(8, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     * Position of bodyB minus the position of bodyA, in bodyA's frame
-     */
-    public b2Vec2 linearOffset() {
-        return new b2Vec2(getPointer() + (16), false);
-    }
-
-    /**
-     * Position of bodyB minus the position of bodyA, in bodyA's frame
-     */
-    public void linearOffset(b2Vec2 toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (16), 8, this);
-    }
-
-    /**
-     * Position of bodyB minus the position of bodyA, in bodyA's frame
-     */
-    public b2Vec2 getLinearOffset() {
-        return new b2Vec2(getBufPtr().duplicate(16, 8), true);
-    }
-
-    /**
-     * Position of bodyB minus the position of bodyA, in bodyA's frame
-     */
-    public void getLinearOffset(b2Vec2 toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 16, 8);
-    }
-
-    /**
-     * Position of bodyB minus the position of bodyA, in bodyA's frame
-     */
-    public void setLinearOffset(b2Vec2 toCopyFrom) {
-        getBufPtr().copyFrom(16, toCopyFrom.getBufPtr(), 0, 8);
-    }
-
-    /**
-     * The bodyB angle minus bodyA angle in radians
-     */
-    public float angularOffset() {
-        return getBufPtr().getFloat(24);
-    }
-
-    /**
-     * The bodyB angle minus bodyA angle in radians
-     */
-    public void angularOffset(float angularOffset) {
-        getBufPtr().setFloat(24, angularOffset);
+    public void setLinearVelocity(b2Vec2 toCopyFrom) {
+        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 80 : 76, toCopyFrom.getBufPtr(), 0, 8);
     }
 
     /**
      * The maximum motor force in newtons
      */
-    public float maxForce() {
-        return getBufPtr().getFloat(28);
+    public float maxVelocityForce() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 88 : 84);
     }
 
     /**
      * The maximum motor force in newtons
      */
-    public void maxForce(float maxForce) {
-        getBufPtr().setFloat(28, maxForce);
+    public void maxVelocityForce(float maxVelocityForce) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 88 : 84, maxVelocityForce);
+    }
+
+    /**
+     * The desired angular velocity
+     */
+    public float angularVelocity() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 92 : 88);
+    }
+
+    /**
+     * The desired angular velocity
+     */
+    public void angularVelocity(float angularVelocity) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 92 : 88, angularVelocity);
     }
 
     /**
      * The maximum motor torque in newton-meters
      */
-    public float maxTorque() {
-        return getBufPtr().getFloat(32);
+    public float maxVelocityTorque() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 96 : 92);
     }
 
     /**
      * The maximum motor torque in newton-meters
      */
-    public void maxTorque(float maxTorque) {
-        getBufPtr().setFloat(32, maxTorque);
+    public void maxVelocityTorque(float maxVelocityTorque) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 96 : 92, maxVelocityTorque);
     }
 
     /**
-     * Position correction factor in the range [0,1]
+     * Linear spring hertz for position control
      */
-    public float correctionFactor() {
-        return getBufPtr().getFloat(36);
+    public float linearHertz() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 100 : 96);
     }
 
     /**
-     * Position correction factor in the range [0,1]
+     * Linear spring hertz for position control
      */
-    public void correctionFactor(float correctionFactor) {
-        getBufPtr().setFloat(36, correctionFactor);
+    public void linearHertz(float linearHertz) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 100 : 96, linearHertz);
     }
 
     /**
-     * Set this flag to true if the attached bodies should collide
+     * Linear spring damping ratio
      */
-    public boolean collideConnected() {
-        return getBufPtr().getBoolean(40);
+    public float linearDampingRatio() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 104 : 100);
     }
 
     /**
-     * Set this flag to true if the attached bodies should collide
+     * Linear spring damping ratio
      */
-    public void collideConnected(boolean collideConnected) {
-        getBufPtr().setBoolean(40, collideConnected);
+    public void linearDampingRatio(float linearDampingRatio) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 104 : 100, linearDampingRatio);
     }
 
     /**
-     * User data pointer
+     * Maximum spring force in newtons
      */
-    public VoidPointer userData() {
-        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 48 : 44), false);
+    public float maxSpringForce() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 108 : 104);
     }
 
     /**
-     * User data pointer
+     * Maximum spring force in newtons
      */
-    public void userData(VoidPointer userData) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 48 : 44, userData.getPointer());
+    public void maxSpringForce(float maxSpringForce) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 108 : 104, maxSpringForce);
+    }
+
+    /**
+     * Angular spring hertz for position control
+     */
+    public float angularHertz() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 112 : 108);
+    }
+
+    /**
+     * Angular spring hertz for position control
+     */
+    public void angularHertz(float angularHertz) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 112 : 108, angularHertz);
+    }
+
+    /**
+     * Angular spring damping ratio
+     */
+    public float angularDampingRatio() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 116 : 112);
+    }
+
+    /**
+     * Angular spring damping ratio
+     */
+    public void angularDampingRatio(float angularDampingRatio) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 116 : 112, angularDampingRatio);
+    }
+
+    /**
+     * Maximum spring torque in newton-meters
+     */
+    public float maxSpringTorque() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 120 : 116);
+    }
+
+    /**
+     * Maximum spring torque in newton-meters
+     */
+    public void maxSpringTorque(float maxSpringTorque) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 120 : 116, maxSpringTorque);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public int internalValue() {
-        return getBufPtr().getInt(CHandler.IS_64_BIT ? 56 : 48);
+        return getBufPtr().getInt(CHandler.IS_64_BIT ? 124 : 120);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public void internalValue(int internalValue) {
-        getBufPtr().setInt(CHandler.IS_64_BIT ? 56 : 48, internalValue);
+        getBufPtr().setInt(CHandler.IS_64_BIT ? 124 : 120, internalValue);
     }
 
     public static final class b2MotorJointDefPointer extends StackElementPointer<b2MotorJointDef> {

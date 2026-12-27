@@ -7,6 +7,7 @@ import com.badlogic.gdx.box2d.enums.*;
 import org.junit.jupiter.api.Test;
 
 import static com.badlogic.gdx.box2d.Box2d.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class Box2dHelloWorldTest {
@@ -92,8 +93,8 @@ public class Box2dHelloWorldTest {
         // create orphaned ids, so be careful about your world management.
         b2DestroyWorld(worldId);
 
-        assertTrue(position.x() < 0.01f);
-        assertTrue(position.y() - 1.0f < 0.01f);
-        assertTrue(b2Rot_GetAngle(rotation) < 0.01f);
+        assertEquals(0.0f, position.x(), 0.01f);
+        assertEquals(1.0f, position.y(), 0.01f);
+        assertEquals(0.0f, b2Rot_GetAngle(rotation), 0.01f);
     }
 }

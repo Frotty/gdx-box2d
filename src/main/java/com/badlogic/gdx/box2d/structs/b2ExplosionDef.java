@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,8 +10,8 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * The explosion definition is used to configure options for explosions. Explosions
- * consider shape geometry when computing the impulse.
+ * The explosion definition is used to configure options for explosions. Explosions consider shape
+ * geometry when computing the impulse.
  * @ingroup world
  */
 public final class b2ExplosionDef extends Struct {
@@ -20,7 +21,7 @@ public final class b2ExplosionDef extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(35).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(41).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -131,18 +132,18 @@ public final class b2ExplosionDef extends Struct {
     }
 
     /**
-     *  Impulse per unit length. This applies an impulse according to the shape perimeter that
-     * 	 is facing the explosion. Explosions only apply to circles, capsules, and polygons. This
-     * 	 may be negative for implosions.
+     *  Impulse per unit length. This applies an impulse according to the shape perimeter that is
+     * 	 facing the explosion. Explosions only apply to circles, capsules, and polygons. This may be
+     * 	 negative for implosions.
      */
     public float impulsePerLength() {
         return getBufPtr().getFloat(24);
     }
 
     /**
-     *  Impulse per unit length. This applies an impulse according to the shape perimeter that
-     * 	 is facing the explosion. Explosions only apply to circles, capsules, and polygons. This
-     * 	 may be negative for implosions.
+     *  Impulse per unit length. This applies an impulse according to the shape perimeter that is
+     * 	 facing the explosion. Explosions only apply to circles, capsules, and polygons. This may be
+     * 	 negative for implosions.
      */
     public void impulsePerLength(float impulsePerLength) {
         getBufPtr().setFloat(24, impulsePerLength);

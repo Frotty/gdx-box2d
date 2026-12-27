@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -8,8 +9,7 @@ import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 
 /**
- * Cosine and sine pair
- * This uses a custom implementation designed for cross-platform determinism
+ * Cosine and sine pair This uses a custom implementation designed for cross-platform determinism
  */
 public final class b2CosSin extends Struct {
 
@@ -18,7 +18,7 @@ public final class b2CosSin extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(28).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(34).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

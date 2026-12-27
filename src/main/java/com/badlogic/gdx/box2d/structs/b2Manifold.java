@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -20,7 +21,7 @@ public final class b2Manifold extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(40).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(51).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -54,35 +55,35 @@ public final class b2Manifold extends Struct {
     }
 
     /**
-     * The unit normal vector in world space, points from shape A to bodyB
+     * The unit normal vector in world space, points from shape A to shape B.
      */
     public b2Vec2 normal() {
         return new b2Vec2(getPointer(), false);
     }
 
     /**
-     * The unit normal vector in world space, points from shape A to bodyB
+     * The unit normal vector in world space, points from shape A to shape B.
      */
     public void normal(b2Vec2 toSetPtr) {
         toSetPtr.setPointer(getPointer(), 8, this);
     }
 
     /**
-     * The unit normal vector in world space, points from shape A to bodyB
+     * The unit normal vector in world space, points from shape A to shape B.
      */
     public b2Vec2 getNormal() {
         return new b2Vec2(getBufPtr().duplicate(0, 8), true);
     }
 
     /**
-     * The unit normal vector in world space, points from shape A to bodyB
+     * The unit normal vector in world space, points from shape A to shape B.
      */
     public void getNormal(b2Vec2 toCopyTo) {
         toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 0, 8);
     }
 
     /**
-     * The unit normal vector in world space, points from shape A to bodyB
+     * The unit normal vector in world space, points from shape A to shape B.
      */
     public void setNormal(b2Vec2 toCopyFrom) {
         getBufPtr().copyFrom(0, toCopyFrom.getBufPtr(), 0, 8);
@@ -103,52 +104,52 @@ public final class b2Manifold extends Struct {
     }
 
     /**
-     * The manifold points, up to two are possible in 2D
+     * The manifold points, up to two are possible in 2D.
      */
     public b2ManifoldPoint.b2ManifoldPointPointer points() {
         return new b2ManifoldPoint.b2ManifoldPointPointer(getPointer() + (12), false, 2);
     }
 
     /**
-     * The manifold points, up to two are possible in 2D
+     * The manifold points, up to two are possible in 2D.
      */
     public void points(b2ManifoldPoint.b2ManifoldPointPointer toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (12), 96, this);
+        toSetPtr.setPointer(getPointer() + (12), 88, this);
     }
 
     /**
-     * The manifold points, up to two are possible in 2D
+     * The manifold points, up to two are possible in 2D.
      */
     public b2ManifoldPoint.b2ManifoldPointPointer getPoints() {
-        return new b2ManifoldPoint.b2ManifoldPointPointer(getBufPtr().duplicate(12, 96), false, 2);
+        return new b2ManifoldPoint.b2ManifoldPointPointer(getBufPtr().duplicate(12, 88), false, 2);
     }
 
     /**
-     * The manifold points, up to two are possible in 2D
+     * The manifold points, up to two are possible in 2D.
      */
     public void getPoints(b2ManifoldPoint.b2ManifoldPointPointer toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 12, 96);
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 12, 88);
     }
 
     /**
-     * The manifold points, up to two are possible in 2D
+     * The manifold points, up to two are possible in 2D.
      */
     public void setPoints(b2ManifoldPoint.b2ManifoldPointPointer toCopyFrom) {
-        getBufPtr().copyFrom(12, toCopyFrom.getBufPtr(), 0, 96);
+        getBufPtr().copyFrom(12, toCopyFrom.getBufPtr(), 0, 88);
     }
 
     /**
-     * The number of contacts points, will be 0, 1, or 2
+     * The number of contact points, will be 0, 1, or 2.
      */
     public int pointCount() {
-        return getBufPtr().getInt(108);
+        return getBufPtr().getInt(100);
     }
 
     /**
-     * The number of contacts points, will be 0, 1, or 2
+     * The number of contact points, will be 0, 1, or 2.
      */
     public void pointCount(int pointCount) {
-        getBufPtr().setInt(108, pointCount);
+        getBufPtr().setInt(100, pointCount);
     }
 
     public static final class b2ManifoldPointer extends StackElementPointer<b2Manifold> {

@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,9 +11,9 @@ import com.badlogic.gdx.box2d.structs.b2Vec2;
 import com.badlogic.gdx.box2d.structs.b2Rot;
 
 /**
- * This describes the motion of a body/shape for TOI computation. Shapes are defined with respect to the body origin,
- * which may not coincide with the center of mass. However, to support dynamics we must interpolate the center of mass
- * position.
+ * This describes the motion of a body/shape for TOI computation. Shapes are defined with respect
+ * to the body origin, which may not coincide with the center of mass. However, to support dynamics
+ * we must interpolate the center of mass position.
  */
 public final class b2Sweep extends Struct {
 
@@ -21,7 +22,7 @@ public final class b2Sweep extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(71).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(89).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 

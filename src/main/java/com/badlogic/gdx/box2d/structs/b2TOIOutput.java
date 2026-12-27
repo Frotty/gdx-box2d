@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -7,9 +8,10 @@ import com.badlogic.gdx.jnigen.runtime.pointer.Pointing;
 import com.badlogic.gdx.jnigen.runtime.pointer.VoidPointer;
 import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.enums.b2TOIState;
+import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * Output parameters for b2TimeOfImpact.
+ * Time of impact output
  */
 public final class b2TOIOutput extends Struct {
 
@@ -18,7 +20,7 @@ public final class b2TOIOutput extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(73).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(91).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -66,17 +68,87 @@ public final class b2TOIOutput extends Struct {
     }
 
     /**
+     * The hit point
+     */
+    public b2Vec2 point() {
+        return new b2Vec2(getPointer() + (4), false);
+    }
+
+    /**
+     * The hit point
+     */
+    public void point(b2Vec2 toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (4), 8, this);
+    }
+
+    /**
+     * The hit point
+     */
+    public b2Vec2 getPoint() {
+        return new b2Vec2(getBufPtr().duplicate(4, 8), true);
+    }
+
+    /**
+     * The hit point
+     */
+    public void getPoint(b2Vec2 toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 4, 8);
+    }
+
+    /**
+     * The hit point
+     */
+    public void setPoint(b2Vec2 toCopyFrom) {
+        getBufPtr().copyFrom(4, toCopyFrom.getBufPtr(), 0, 8);
+    }
+
+    /**
+     * The hit normal
+     */
+    public b2Vec2 normal() {
+        return new b2Vec2(getPointer() + (12), false);
+    }
+
+    /**
+     * The hit normal
+     */
+    public void normal(b2Vec2 toSetPtr) {
+        toSetPtr.setPointer(getPointer() + (12), 8, this);
+    }
+
+    /**
+     * The hit normal
+     */
+    public b2Vec2 getNormal() {
+        return new b2Vec2(getBufPtr().duplicate(12, 8), true);
+    }
+
+    /**
+     * The hit normal
+     */
+    public void getNormal(b2Vec2 toCopyTo) {
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), 12, 8);
+    }
+
+    /**
+     * The hit normal
+     */
+    public void setNormal(b2Vec2 toCopyFrom) {
+        getBufPtr().copyFrom(12, toCopyFrom.getBufPtr(), 0, 8);
+    }
+
+    /**
      * The sweep time of the collision
      */
     public float fraction() {
-        return getBufPtr().getFloat(4);
+        return getBufPtr().getFloat(20);
     }
 
     /**
      * The sweep time of the collision
      */
     public void fraction(float fraction) {
-        getBufPtr().setFloat(4, fraction);
+        getBufPtr().setFloat(20, fraction);
     }
 
     public static final class b2TOIOutputPointer extends StackElementPointer<b2TOIOutput> {

@@ -9,13 +9,13 @@ dependencies {
     api("com.badlogicgames.gdx:gdx:${gdxVersion}")
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
-    testImplementation(project(path = ":", configuration = "archives"))
+    testRuntimeOnly(files(rootProject.file("build/jnigen/libs/gdx-box2d-natives-desktop.jar")))
     testImplementation("com.badlogicgames.gdx:gdx-platform:${gdxVersion}:natives-desktop")
     testImplementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:${gdxVersion}")
 }
 
 tasks.test {
     outputs.upToDateWhen { false }
-    dependsOn(":jnigenBuildHost")
+    dependsOn(":jnigenPackageAllDesktop")
     useJUnitPlatform()
 }

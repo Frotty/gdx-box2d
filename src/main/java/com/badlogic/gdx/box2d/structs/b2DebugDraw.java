@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,23 +11,26 @@ import com.badlogic.gdx.jnigen.runtime.closure.ClosureObject;
 import com.badlogic.gdx.box2d.structs.b2AABB;
 import com.badlogic.gdx.jnigen.runtime.closure.Closure;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawPolygonFcn_Internal;
+import com.badlogic.gdx.box2d.structs.b2Transform;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 import com.badlogic.gdx.box2d.enums.b2HexColor;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawSolidPolygonFcn_Internal;
-import com.badlogic.gdx.box2d.structs.b2Transform;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawCircleFcn_Internal;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawSolidCircleFcn_Internal;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawSolidCapsuleFcn_Internal;
-import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawSegmentFcn_Internal;
+import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawLineFcn_Internal;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawTransformFcn_Internal;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawPointFcn_Internal;
 import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawStringFcn_Internal;
 import com.badlogic.gdx.jnigen.runtime.pointer.integer.BytePointer;
+import com.badlogic.gdx.box2d.Box2d_Internal.b2DebugDraw_Internal.DrawBoundsFcn_Internal;
 
 /**
- * This struct holds callbacks you can implement to draw a Box2D world.
- * This structure should be zero initialized.
- * @ingroup world
+ * This struct holds callbacks you can implement to draw a Box2D world. Callbacks receive world
+ * coordinates. In large world mode the translation is double precision so it stays accurate far
+ * from the origin. Shift into your own camera frame inside the callbacks. Initialize with
+ * b2DefaultDebugDraw.
+ * @ingroup debug
  */
 public final class b2DebugDraw extends Struct {
 
@@ -35,7 +39,7 @@ public final class b2DebugDraw extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(30).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(36).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -141,15 +145,15 @@ public final class b2DebugDraw extends Struct {
     /**
      * Draw a line segment.
      */
-    public ClosureObject<DrawSegmentFcn> DrawSegmentFcn() {
-        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 40 : 20), DrawSegmentFcn_Internal::DrawSegmentFcn_downcall);
+    public ClosureObject<DrawLineFcn> DrawLineFcn() {
+        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 40 : 20), DrawLineFcn_Internal::DrawLineFcn_downcall);
     }
 
     /**
      * Draw a line segment.
      */
-    public void DrawSegmentFcn(ClosureObject<DrawSegmentFcn> DrawSegmentFcn) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 40 : 20, DrawSegmentFcn.getPointer());
+    public void DrawLineFcn(ClosureObject<DrawLineFcn> DrawLineFcn) {
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 40 : 20, DrawLineFcn.getPointer());
     }
 
     /**
@@ -195,248 +199,306 @@ public final class b2DebugDraw extends Struct {
     }
 
     /**
-     * Bounds to use if restricting drawing to a rectangular region
+     *  Draw a bounding box. With double precision enabled, the single precision bounding box gets
+     * 	 increasing padding when moving far from the origin.
+     */
+    public ClosureObject<DrawBoundsFcn> DrawBoundsFcn() {
+        return CHandler.getClosureObject(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 72 : 36), DrawBoundsFcn_Internal::DrawBoundsFcn_downcall);
+    }
+
+    /**
+     *  Draw a bounding box. With double precision enabled, the single precision bounding box gets
+     * 	 increasing padding when moving far from the origin.
+     */
+    public void DrawBoundsFcn(ClosureObject<DrawBoundsFcn> DrawBoundsFcn) {
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 72 : 36, DrawBoundsFcn.getPointer());
+    }
+
+    /**
+     * World bounds used for debug draw. An empty box draws nothing.
      */
     public b2AABB drawingBounds() {
-        return new b2AABB(getPointer() + (CHandler.IS_64_BIT ? 72 : 36), false);
+        return new b2AABB(getPointer() + (CHandler.IS_64_BIT ? 80 : 40), false);
     }
 
     /**
-     * Bounds to use if restricting drawing to a rectangular region
+     * World bounds used for debug draw. An empty box draws nothing.
      */
     public void drawingBounds(b2AABB toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 72 : 36), 16, this);
+        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 80 : 40), 16, this);
     }
 
     /**
-     * Bounds to use if restricting drawing to a rectangular region
+     * World bounds used for debug draw. An empty box draws nothing.
      */
     public b2AABB getDrawingBounds() {
-        return new b2AABB(getBufPtr().duplicate(CHandler.IS_64_BIT ? 72 : 36, 16), true);
+        return new b2AABB(getBufPtr().duplicate(CHandler.IS_64_BIT ? 80 : 40, 16), true);
     }
 
     /**
-     * Bounds to use if restricting drawing to a rectangular region
+     * World bounds used for debug draw. An empty box draws nothing.
      */
     public void getDrawingBounds(b2AABB toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 72 : 36, 16);
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 80 : 40, 16);
     }
 
     /**
-     * Bounds to use if restricting drawing to a rectangular region
+     * World bounds used for debug draw. An empty box draws nothing.
      */
     public void setDrawingBounds(b2AABB toCopyFrom) {
-        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 72 : 36, toCopyFrom.getBufPtr(), 0, 16);
+        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 80 : 40, toCopyFrom.getBufPtr(), 0, 16);
     }
 
     /**
-     * Option to restrict drawing to a rectangular region. May suffer from unstable depth sorting.
+     * Scale to use when drawing forces
      */
-    public boolean useDrawingBounds() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 88 : 52);
+    public float forceScale() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 96 : 56);
     }
 
     /**
-     * Option to restrict drawing to a rectangular region. May suffer from unstable depth sorting.
+     * Scale to use when drawing forces
      */
-    public void useDrawingBounds(boolean useDrawingBounds) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 88 : 52, useDrawingBounds);
+    public void forceScale(float forceScale) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 96 : 56, forceScale);
     }
 
     /**
-     * Option to draw shapes
+     * Global scaling for joint drawing
      */
-    public boolean drawShapes() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 89 : 53);
+    public float jointScale() {
+        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 100 : 60);
     }
 
     /**
-     * Option to draw shapes
+     * Global scaling for joint drawing
      */
-    public void drawShapes(boolean drawShapes) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 89 : 53, drawShapes);
-    }
-
-    /**
-     * Option to draw joints
-     */
-    public boolean drawJoints() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 90 : 54);
-    }
-
-    /**
-     * Option to draw joints
-     */
-    public void drawJoints(boolean drawJoints) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 90 : 54, drawJoints);
-    }
-
-    /**
-     * Option to draw additional information for joints
-     */
-    public boolean drawJointExtras() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 91 : 55);
-    }
-
-    /**
-     * Option to draw additional information for joints
-     */
-    public void drawJointExtras(boolean drawJointExtras) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 91 : 55, drawJointExtras);
-    }
-
-    /**
-     * Option to draw the bounding boxes for shapes
-     */
-    public boolean drawBounds() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 92 : 56);
-    }
-
-    /**
-     * Option to draw the bounding boxes for shapes
-     */
-    public void drawBounds(boolean drawBounds) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 92 : 56, drawBounds);
-    }
-
-    /**
-     * Option to draw the mass and center of mass of dynamic bodies
-     */
-    public boolean drawMass() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 93 : 57);
-    }
-
-    /**
-     * Option to draw the mass and center of mass of dynamic bodies
-     */
-    public void drawMass(boolean drawMass) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 93 : 57, drawMass);
-    }
-
-    /**
-     * Option to draw body names
-     */
-    public boolean drawBodyNames() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 94 : 58);
-    }
-
-    /**
-     * Option to draw body names
-     */
-    public void drawBodyNames(boolean drawBodyNames) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 94 : 58, drawBodyNames);
+    public void jointScale(float jointScale) {
+        getBufPtr().setFloat(CHandler.IS_64_BIT ? 100 : 60, jointScale);
     }
 
     /**
      * Option to draw contact points
      */
     public boolean drawContacts() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 95 : 59);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 104 : 64);
     }
 
     /**
      * Option to draw contact points
      */
     public void drawContacts(boolean drawContacts) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 95 : 59, drawContacts);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 104 : 64, drawContacts);
+    }
+
+    /**
+     * Draw anchor A for contact points (instead of anchorB)
+     */
+    public boolean drawAnchorA() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 105 : 65);
+    }
+
+    /**
+     * Draw anchor A for contact points (instead of anchorB)
+     */
+    public void drawAnchorA(boolean drawAnchorA) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 105 : 65, drawAnchorA);
+    }
+
+    /**
+     * Option to draw shapes
+     */
+    public boolean drawShapes() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 106 : 66);
+    }
+
+    /**
+     * Option to draw shapes
+     */
+    public void drawShapes(boolean drawShapes) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 106 : 66, drawShapes);
+    }
+
+    /**
+     * Option to draw chain shape normals
+     */
+    public boolean drawChainNormals() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 107 : 67);
+    }
+
+    /**
+     * Option to draw chain shape normals
+     */
+    public void drawChainNormals(boolean drawChainNormals) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 107 : 67, drawChainNormals);
+    }
+
+    /**
+     * Option to draw joints
+     */
+    public boolean drawJoints() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 108 : 68);
+    }
+
+    /**
+     * Option to draw joints
+     */
+    public void drawJoints(boolean drawJoints) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 108 : 68, drawJoints);
+    }
+
+    /**
+     * Option to draw additional information for joints
+     */
+    public boolean drawJointExtras() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 109 : 69);
+    }
+
+    /**
+     * Option to draw additional information for joints
+     */
+    public void drawJointExtras(boolean drawJointExtras) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 109 : 69, drawJointExtras);
+    }
+
+    /**
+     * Option to draw the bounding boxes for shapes
+     */
+    public boolean drawBounds() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 110 : 70);
+    }
+
+    /**
+     * Option to draw the bounding boxes for shapes
+     */
+    public void drawBounds(boolean drawBounds) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 110 : 70, drawBounds);
+    }
+
+    /**
+     * Option to draw the mass and center of mass of dynamic bodies
+     */
+    public boolean drawMass() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 111 : 71);
+    }
+
+    /**
+     * Option to draw the mass and center of mass of dynamic bodies
+     */
+    public void drawMass(boolean drawMass) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 111 : 71, drawMass);
+    }
+
+    /**
+     * Option to draw body names
+     */
+    public boolean drawBodyNames() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 112 : 72);
+    }
+
+    /**
+     * Option to draw body names
+     */
+    public void drawBodyNames(boolean drawBodyNames) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 112 : 72, drawBodyNames);
     }
 
     /**
      * Option to visualize the graph coloring used for contacts and joints
      */
     public boolean drawGraphColors() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 96 : 60);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 113 : 73);
     }
 
     /**
      * Option to visualize the graph coloring used for contacts and joints
      */
     public void drawGraphColors(boolean drawGraphColors) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 96 : 60, drawGraphColors);
-    }
-
-    /**
-     * Option to draw contact normals
-     */
-    public boolean drawContactNormals() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 97 : 61);
-    }
-
-    /**
-     * Option to draw contact normals
-     */
-    public void drawContactNormals(boolean drawContactNormals) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 97 : 61, drawContactNormals);
-    }
-
-    /**
-     * Option to draw contact normal impulses
-     */
-    public boolean drawContactImpulses() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 98 : 62);
-    }
-
-    /**
-     * Option to draw contact normal impulses
-     */
-    public void drawContactImpulses(boolean drawContactImpulses) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 98 : 62, drawContactImpulses);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 113 : 73, drawGraphColors);
     }
 
     /**
      * Option to draw contact feature ids
      */
     public boolean drawContactFeatures() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 99 : 63);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 114 : 74);
     }
 
     /**
      * Option to draw contact feature ids
      */
     public void drawContactFeatures(boolean drawContactFeatures) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 99 : 63, drawContactFeatures);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 114 : 74, drawContactFeatures);
     }
 
     /**
-     * Option to draw contact friction impulses
+     * Option to draw contact normals
      */
-    public boolean drawFrictionImpulses() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 100 : 64);
+    public boolean drawContactNormals() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 115 : 75);
     }
 
     /**
-     * Option to draw contact friction impulses
+     * Option to draw contact normals
      */
-    public void drawFrictionImpulses(boolean drawFrictionImpulses) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 100 : 64, drawFrictionImpulses);
+    public void drawContactNormals(boolean drawContactNormals) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 115 : 75, drawContactNormals);
+    }
+
+    /**
+     * Option to draw contact normal forces
+     */
+    public boolean drawContactForces() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 116 : 76);
+    }
+
+    /**
+     * Option to draw contact normal forces
+     */
+    public void drawContactForces(boolean drawContactForces) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 116 : 76, drawContactForces);
+    }
+
+    /**
+     * Option to draw contact friction forces
+     */
+    public boolean drawFrictionForces() {
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 117 : 77);
+    }
+
+    /**
+     * Option to draw contact friction forces
+     */
+    public void drawFrictionForces(boolean drawFrictionForces) {
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 117 : 77, drawFrictionForces);
     }
 
     /**
      * Option to draw islands as bounding boxes
      */
     public boolean drawIslands() {
-        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 101 : 65);
+        return getBufPtr().getBoolean(CHandler.IS_64_BIT ? 118 : 78);
     }
 
     /**
      * Option to draw islands as bounding boxes
      */
     public void drawIslands(boolean drawIslands) {
-        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 101 : 65, drawIslands);
+        getBufPtr().setBoolean(CHandler.IS_64_BIT ? 118 : 78, drawIslands);
     }
 
     /**
      * User context that is passed as an argument to drawing callback functions
      */
     public VoidPointer context() {
-        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 104 : 68), false);
+        return new VoidPointer(getBufPtr().getNativePointer(CHandler.IS_64_BIT ? 120 : 80), false);
     }
 
     /**
      * User context that is passed as an argument to drawing callback functions
      */
     public void context(VoidPointer context) {
-        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 104 : 68, context.getPointer());
+        getBufPtr().setNativePointer(CHandler.IS_64_BIT ? 120 : 80, context.getPointer());
     }
 
     public static final class b2DebugDrawPointer extends StackElementPointer<b2DebugDraw> {
@@ -485,7 +547,7 @@ public final class b2DebugDraw extends Struct {
         /**
          * Draw a closed polygon provided in CCW order.
          */
-        void DrawPolygonFcn_call(b2Vec2.b2Vec2Pointer vertices, int vertexCount, b2HexColor color, VoidPointer context);
+        void DrawPolygonFcn_call(b2Transform transform, b2Vec2.b2Vec2Pointer vertices, int vertexCount, b2HexColor color, VoidPointer context);
     }
 
     public interface DrawSolidPolygonFcn extends Closure, DrawSolidPolygonFcn_Internal {
@@ -509,7 +571,7 @@ public final class b2DebugDraw extends Struct {
         /**
          * Draw a solid circle.
          */
-        void DrawSolidCircleFcn_call(b2Transform transform, float radius, b2HexColor color, VoidPointer context);
+        void DrawSolidCircleFcn_call(b2Transform transform, b2Vec2 center, float radius, b2HexColor color, VoidPointer context);
     }
 
     public interface DrawSolidCapsuleFcn extends Closure, DrawSolidCapsuleFcn_Internal {
@@ -520,12 +582,12 @@ public final class b2DebugDraw extends Struct {
         void DrawSolidCapsuleFcn_call(b2Vec2 p1, b2Vec2 p2, float radius, b2HexColor color, VoidPointer context);
     }
 
-    public interface DrawSegmentFcn extends Closure, DrawSegmentFcn_Internal {
+    public interface DrawLineFcn extends Closure, DrawLineFcn_Internal {
 
         /**
          * Draw a line segment.
          */
-        void DrawSegmentFcn_call(b2Vec2 p1, b2Vec2 p2, b2HexColor color, VoidPointer context);
+        void DrawLineFcn_call(b2Vec2 p1, b2Vec2 p2, b2HexColor color, VoidPointer context);
     }
 
     public interface DrawTransformFcn extends Closure, DrawTransformFcn_Internal {
@@ -550,5 +612,14 @@ public final class b2DebugDraw extends Struct {
          * Draw a string in world space
          */
         void DrawStringFcn_call(b2Vec2 p, BytePointer s, b2HexColor color, VoidPointer context);
+    }
+
+    public interface DrawBoundsFcn extends Closure, DrawBoundsFcn_Internal {
+
+        /**
+         *  Draw a bounding box. With double precision enabled, the single precision bounding box gets
+         * 	 increasing padding when moving far from the origin.
+         */
+        void DrawBoundsFcn_call(b2AABB aabb, b2HexColor color, VoidPointer context);
     }
 }

@@ -15,17 +15,33 @@ public class Box2dWorldTaskSystemTest {
     private static final int e_rows = 10;
     private static final int e_count = e_columns * e_rows;
 
-    public static void tiltedStacks(int testIndex, int workerCount, b2Vec2[][] finalPositions, b2Rot[][] finalRotations) {
+    private enum Scheduler { SERIAL, BUILT_IN, POOLED, UNPOOLED }
+
+    private static void tiltedStacks(Scheduler scheduler, b2Vec2[] finalPositions, b2Rot[] finalRotations) {
         b2WorldDef worldDef = b2DefaultWorldDef();
         worldDef.enableSleep(false);
+        int workerCount = scheduler == Scheduler.SERIAL ? 1 : 4;
+        worldDef.workerCount(workerCount);
 
         Box2dWorldTaskSystem multiThreader = null;
-        if (workerCount > 1) {
+        if (scheduler == Scheduler.POOLED || scheduler == Scheduler.UNPOOLED) {
             Thread currentThread = Thread.currentThread();
-            multiThreader = Box2dWorldTaskSystem.createForWorld(worldDef, workerCount, currentThread::interrupt, true);
+            multiThreader = Box2dWorldTaskSystem.createForWorld(worldDef, workerCount,
+                    currentThread::interrupt, scheduler == Scheduler.POOLED);
         }
 
         b2WorldId worldId = b2CreateWorld(worldDef.asPointer());
+        try {
+            assertEquals(workerCount, b2World_GetWorkerCount(worldId));
+            simulate(worldId, multiThreader, finalPositions, finalRotations);
+        } finally {
+            b2DestroyWorld(worldId);
+            if (multiThreader != null) multiThreader.dispose();
+        }
+    }
+
+    private static void simulate(b2WorldId worldId, Box2dWorldTaskSystem multiThreader,
+                                 b2Vec2[] finalPositions, b2Rot[] finalRotations) {
         b2BodyId[] bodies = new b2BodyId[e_count];
 
         {
@@ -72,39 +88,30 @@ public class Box2dWorldTaskSystemTest {
         }
 
         for (int i = 0; i < e_count; ++i) {
-            finalPositions[testIndex][i] = b2Body_GetPosition(bodies[i]);
-            finalRotations[testIndex][i] = b2Body_GetRotation(bodies[i]);
+            finalPositions[i] = b2Body_GetPosition(bodies[i]);
+            finalRotations[i] = b2Body_GetRotation(bodies[i]);
         }
-
-        b2DestroyWorld(worldId);
-
-        if (multiThreader != null)
-            multiThreader.dispose();
     }
 
     // Test multithreaded determinism
     @Test
-    public void MultithreadingTest() {
+    public void nativeAndJavaWorkersMatchSerialStepping() {
         Box2d.initialize();
 
-        b2Vec2[][] finalPositions = new b2Vec2[2][e_count];
-        b2Rot[][] finalRotations = new b2Rot[2][e_count];
-        // Test with 4 threads
-        tiltedStacks(0, 4, finalPositions, finalRotations);
-        // Test with 1 thread
-        tiltedStacks(1, 1, finalPositions, finalRotations);
+        b2Vec2[] serialPositions = new b2Vec2[e_count];
+        b2Rot[] serialRotations = new b2Rot[e_count];
+        tiltedStacks(Scheduler.SERIAL, serialPositions, serialRotations);
 
-        // Both runs should produce identical results
-        for (int i = 0; i < e_count; ++i) {
-            b2Vec2 p1 = finalPositions[0][i];
-            b2Vec2 p2 = finalPositions[1][i];
-            b2Rot rot1 = finalRotations[0][i];
-            b2Rot rot2 = finalRotations[1][i];
-
-            assertEquals(p1.x(), p2.x());
-            assertEquals(p1.y(), p2.y());
-            assertEquals(rot1.c(), rot2.c());
-            assertEquals(rot1.s(), rot2.s());
+        for (Scheduler scheduler : new Scheduler[]{Scheduler.BUILT_IN, Scheduler.POOLED, Scheduler.UNPOOLED}) {
+            b2Vec2[] positions = new b2Vec2[e_count];
+            b2Rot[] rotations = new b2Rot[e_count];
+            tiltedStacks(scheduler, positions, rotations);
+            for (int i = 0; i < e_count; ++i) {
+                assertEquals(serialPositions[i].x(), positions[i].x(), scheduler.name());
+                assertEquals(serialPositions[i].y(), positions[i].y(), scheduler.name());
+                assertEquals(serialRotations[i].c(), rotations[i].c(), scheduler.name());
+                assertEquals(serialRotations[i].s(), rotations[i].s(), scheduler.name());
+            }
         }
     }
 

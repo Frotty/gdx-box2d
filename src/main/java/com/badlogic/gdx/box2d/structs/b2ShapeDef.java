@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -10,10 +11,9 @@ import com.badlogic.gdx.box2d.structs.b2SurfaceMaterial;
 import com.badlogic.gdx.box2d.structs.b2Filter;
 
 /**
- * Used to create a shape.
- * This is a temporary object used to bundle shape creation parameters. You may use
- * the same shape definition to create multiple shapes.
- * Must be initialized using b2DefaultShapeDef().
+ * Used to create a shape. This is a temporary object used to bundle shape creation parameters. You
+ * may use the same shape definition to create multiple shapes. Must be initialized using
+ * b2DefaultShapeDef().
  * @ingroup shape
  */
 public final class b2ShapeDef extends Struct {
@@ -23,7 +23,7 @@ public final class b2ShapeDef extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(64).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(82).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
@@ -74,214 +74,240 @@ public final class b2ShapeDef extends Struct {
      * The surface material for this shape.
      */
     public b2SurfaceMaterial material() {
-        return new b2SurfaceMaterial(getPointer() + (CHandler.IS_64_BIT ? 8 : 4), false);
+        return new b2SurfaceMaterial(getPointer() + (CHandler.IS_COMPILED_ANDROID_X86 ? 4 : 8), false);
     }
 
     /**
      * The surface material for this shape.
      */
     public void material(b2SurfaceMaterial toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 8 : 4), 24, this);
+        toSetPtr.setPointer(getPointer() + (CHandler.IS_COMPILED_ANDROID_X86 ? 4 : 8), CHandler.IS_COMPILED_ANDROID_X86 ? 28 : 32, this);
     }
 
     /**
      * The surface material for this shape.
      */
     public b2SurfaceMaterial getMaterial() {
-        return new b2SurfaceMaterial(getBufPtr().duplicate(CHandler.IS_64_BIT ? 8 : 4, 24), true);
+        return new b2SurfaceMaterial(getBufPtr().duplicate(CHandler.IS_COMPILED_ANDROID_X86 ? 4 : 8, CHandler.IS_COMPILED_ANDROID_X86 ? 28 : 32), true);
     }
 
     /**
      * The surface material for this shape.
      */
     public void getMaterial(b2SurfaceMaterial toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 8 : 4, 24);
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_COMPILED_ANDROID_X86 ? 4 : 8, CHandler.IS_COMPILED_ANDROID_X86 ? 28 : 32);
     }
 
     /**
      * The surface material for this shape.
      */
     public void setMaterial(b2SurfaceMaterial toCopyFrom) {
-        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 8 : 4, toCopyFrom.getBufPtr(), 0, 24);
+        getBufPtr().copyFrom(CHandler.IS_COMPILED_ANDROID_X86 ? 4 : 8, toCopyFrom.getBufPtr(), 0, CHandler.IS_COMPILED_ANDROID_X86 ? 28 : 32);
     }
 
     /**
-     *  The density, usually in kg/m^2.
-     * 	 This is not part of the surface material because this is for the interior, which may have
-     * 	 other considerations, such as being hollow. For example a wood barrel may be hollow or full of water.
+     *  The density, usually in kg/m^2. This is not part of the surface material because this is for
+     * 	 the interior, which may have other considerations, such as being hollow. For example a wood
+     * 	 barrel may be hollow or full of water.
      */
     public float density() {
-        return getBufPtr().getFloat(CHandler.IS_64_BIT ? 32 : 28);
+        return getBufPtr().getFloat(CHandler.IS_COMPILED_ANDROID_X86 ? 32 : 40);
     }
 
     /**
-     *  The density, usually in kg/m^2.
-     * 	 This is not part of the surface material because this is for the interior, which may have
-     * 	 other considerations, such as being hollow. For example a wood barrel may be hollow or full of water.
+     *  The density, usually in kg/m^2. This is not part of the surface material because this is for
+     * 	 the interior, which may have other considerations, such as being hollow. For example a wood
+     * 	 barrel may be hollow or full of water.
      */
     public void density(float density) {
-        getBufPtr().setFloat(CHandler.IS_64_BIT ? 32 : 28, density);
+        getBufPtr().setFloat(CHandler.IS_COMPILED_ANDROID_X86 ? 32 : 40, density);
     }
 
     /**
      * Collision filtering data.
      */
     public b2Filter filter() {
-        return new b2Filter(getPointer() + (CHandler.IS_64_BIT ? 40 : 32), false);
+        return new b2Filter(getPointer() + (CHandler.IS_COMPILED_ANDROID_X86 ? 36 : 48), false);
     }
 
     /**
      * Collision filtering data.
      */
     public void filter(b2Filter toSetPtr) {
-        toSetPtr.setPointer(getPointer() + (CHandler.IS_64_BIT ? 40 : 32), CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24, this);
+        toSetPtr.setPointer(getPointer() + (CHandler.IS_COMPILED_ANDROID_X86 ? 36 : 48), CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24, this);
     }
 
     /**
      * Collision filtering data.
      */
     public b2Filter getFilter() {
-        return new b2Filter(getBufPtr().duplicate(CHandler.IS_64_BIT ? 40 : 32, CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24), true);
+        return new b2Filter(getBufPtr().duplicate(CHandler.IS_COMPILED_ANDROID_X86 ? 36 : 48, CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24), true);
     }
 
     /**
      * Collision filtering data.
      */
     public void getFilter(b2Filter toCopyTo) {
-        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_64_BIT ? 40 : 32, CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24);
+        toCopyTo.getBufPtr().copyFrom(0, getBufPtr(), CHandler.IS_COMPILED_ANDROID_X86 ? 36 : 48, CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24);
     }
 
     /**
      * Collision filtering data.
      */
     public void setFilter(b2Filter toCopyFrom) {
-        getBufPtr().copyFrom(CHandler.IS_64_BIT ? 40 : 32, toCopyFrom.getBufPtr(), 0, CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24);
+        getBufPtr().copyFrom(CHandler.IS_COMPILED_ANDROID_X86 ? 36 : 48, toCopyFrom.getBufPtr(), 0, CHandler.IS_COMPILED_ANDROID_X86 ? 20 : 24);
     }
 
     /**
-     *  A sensor shape generates overlap events but never generates a collision response.
-     * 	 Sensors do not have continuous collision. Instead, use a ray or shape cast for those scenarios.
+     *  Enable custom filtering. Only one of the two shapes needs to enable custom filtering. See
+     * 	 b2World_SetCustomFilterCallback.
+     */
+    public boolean enableCustomFiltering() {
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 56 : 72);
+    }
+
+    /**
+     *  Enable custom filtering. Only one of the two shapes needs to enable custom filtering. See
+     * 	 b2World_SetCustomFilterCallback.
+     */
+    public void enableCustomFiltering(boolean enableCustomFiltering) {
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 56 : 72, enableCustomFiltering);
+    }
+
+    /**
+     *  A sensor shape generates overlap events but never generates a collision response. Fast
+     * 	 moving sensors may miss overlaps. Instead, use a ray or shape cast for those scenarios.
      * 	 Sensors still contribute to the body mass if they have non-zero density.
      * 	 @note Sensor events are disabled by default.
      * 	 @see enableSensorEvents
      */
     public boolean isSensor() {
-        return getBufPtr().getBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 52 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 64 : 56);
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 57 : 73);
     }
 
     /**
-     *  A sensor shape generates overlap events but never generates a collision response.
-     * 	 Sensors do not have continuous collision. Instead, use a ray or shape cast for those scenarios.
+     *  A sensor shape generates overlap events but never generates a collision response. Fast
+     * 	 moving sensors may miss overlaps. Instead, use a ray or shape cast for those scenarios.
      * 	 Sensors still contribute to the body mass if they have non-zero density.
      * 	 @note Sensor events are disabled by default.
      * 	 @see enableSensorEvents
      */
     public void isSensor(boolean isSensor) {
-        getBufPtr().setBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 52 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 64 : 56, isSensor);
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 57 : 73, isSensor);
     }
 
     /**
-     * Enable sensor events for this shape. This applies to sensors and non-sensors. False by default, even for sensors.
+     *  Enable sensor events for this shape. This applies to sensors and non-sensors. Both shapes
+     * 	 involved must have this flag set to true. False by default, even for sensors.
      */
     public boolean enableSensorEvents() {
-        return getBufPtr().getBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 53 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 65 : 57);
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 58 : 74);
     }
 
     /**
-     * Enable sensor events for this shape. This applies to sensors and non-sensors. False by default, even for sensors.
+     *  Enable sensor events for this shape. This applies to sensors and non-sensors. Both shapes
+     * 	 involved must have this flag set to true. False by default, even for sensors.
      */
     public void enableSensorEvents(boolean enableSensorEvents) {
-        getBufPtr().setBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 53 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 65 : 57, enableSensorEvents);
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 58 : 74, enableSensorEvents);
     }
 
     /**
-     * Enable contact events for this shape. Only applies to kinematic and dynamic bodies. Ignored for sensors. False by default.
+     *  Enable contact events for this shape. Only applies to kinematic and dynamic bodies. Only one
+     * 	 shape involved needs this flag set to true. Ignored for sensors. False by default.
      */
     public boolean enableContactEvents() {
-        return getBufPtr().getBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 54 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 66 : 58);
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 59 : 75);
     }
 
     /**
-     * Enable contact events for this shape. Only applies to kinematic and dynamic bodies. Ignored for sensors. False by default.
+     *  Enable contact events for this shape. Only applies to kinematic and dynamic bodies. Only one
+     * 	 shape involved needs this flag set to true. Ignored for sensors. False by default.
      */
     public void enableContactEvents(boolean enableContactEvents) {
-        getBufPtr().setBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 54 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 66 : 58, enableContactEvents);
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 59 : 75, enableContactEvents);
     }
 
     /**
-     * Enable hit events for this shape. Only applies to kinematic and dynamic bodies. Ignored for sensors. False by default.
+     *  Enable hit events for this shape. Only applies to kinematic and dynamic bodies. Only one
+     * 	 shape involved needs this flag set to true. Ignored for sensors. False by default.
      */
     public boolean enableHitEvents() {
-        return getBufPtr().getBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 55 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 67 : 59);
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 60 : 76);
     }
 
     /**
-     * Enable hit events for this shape. Only applies to kinematic and dynamic bodies. Ignored for sensors. False by default.
+     *  Enable hit events for this shape. Only applies to kinematic and dynamic bodies. Only one
+     * 	 shape involved needs this flag set to true. Ignored for sensors. False by default.
      */
     public void enableHitEvents(boolean enableHitEvents) {
-        getBufPtr().setBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 55 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 67 : 59, enableHitEvents);
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 60 : 76, enableHitEvents);
     }
 
     /**
-     *  Enable pre-solve contact events for this shape. Only applies to dynamic bodies. These are expensive
-     * 	 and must be carefully handled due to threading. Ignored for sensors.
+     *  Enable pre-solve contact events for this shape. Only applies to dynamic bodies. These are
+     * 	 expensive and must be carefully handled due to multithreading. Ignored for sensors.
      */
     public boolean enablePreSolveEvents() {
-        return getBufPtr().getBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 56 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 68 : 60);
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 61 : 77);
     }
 
     /**
-     *  Enable pre-solve contact events for this shape. Only applies to dynamic bodies. These are expensive
-     * 	 and must be carefully handled due to threading. Ignored for sensors.
+     *  Enable pre-solve contact events for this shape. Only applies to dynamic bodies. These are
+     * 	 expensive and must be carefully handled due to multithreading. Ignored for sensors.
      */
     public void enablePreSolveEvents(boolean enablePreSolveEvents) {
-        getBufPtr().setBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 56 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 68 : 60, enablePreSolveEvents);
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 61 : 77, enablePreSolveEvents);
     }
 
     /**
-     *  When shapes are created they will scan the environment for collision the next time step. This can significantly slow down
-     * 	 static body creation when there are many static shapes.
-     * 	 This is flag is ignored for dynamic and kinematic shapes which always invoke contact creation.
+     *  When shapes are created they will scan the environment for collision the next time step.
+     * 	 This can significantly slow down static body creation when there are many static shapes.
+     * 	 This flag is ignored for dynamic and kinematic shapes which always invoke contact creation.
      */
     public boolean invokeContactCreation() {
-        return getBufPtr().getBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 57 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 69 : 61);
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 62 : 78);
     }
 
     /**
-     *  When shapes are created they will scan the environment for collision the next time step. This can significantly slow down
-     * 	 static body creation when there are many static shapes.
-     * 	 This is flag is ignored for dynamic and kinematic shapes which always invoke contact creation.
+     *  When shapes are created they will scan the environment for collision the next time step.
+     * 	 This can significantly slow down static body creation when there are many static shapes.
+     * 	 This flag is ignored for dynamic and kinematic shapes which always invoke contact creation.
      */
     public void invokeContactCreation(boolean invokeContactCreation) {
-        getBufPtr().setBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 57 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 69 : 61, invokeContactCreation);
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 62 : 78, invokeContactCreation);
     }
 
     /**
-     * Should the body update the mass properties when this shape is created. Default is true.
+     *  Should the body update the mass properties when this shape is created. Default is true.
+     * 	 Warning: if this is false, you MUST call b2Body_UpdateMassFromShapes or b2Body_SetMassData
+     * 	 before simulating the world.
      */
     public boolean updateBodyMass() {
-        return getBufPtr().getBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 58 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 70 : 62);
+        return getBufPtr().getBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 63 : 79);
     }
 
     /**
-     * Should the body update the mass properties when this shape is created. Default is true.
+     *  Should the body update the mass properties when this shape is created. Default is true.
+     * 	 Warning: if this is false, you MUST call b2Body_UpdateMassFromShapes or b2Body_SetMassData
+     * 	 before simulating the world.
      */
     public void updateBodyMass(boolean updateBodyMass) {
-        getBufPtr().setBoolean((CHandler.IS_COMPILED_ANDROID_X86) ? 58 : ((CHandler.IS_64_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_64_BIT && CHandler.IS_COMPILED_UNIX)) ? 70 : 62, updateBodyMass);
+        getBufPtr().setBoolean(CHandler.IS_COMPILED_ANDROID_X86 ? 63 : 79, updateBodyMass);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public int internalValue() {
-        return getBufPtr().getInt((CHandler.IS_COMPILED_ANDROID_X86) ? 60 : ((CHandler.IS_32_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_32_BIT && CHandler.IS_COMPILED_UNIX && !CHandler.IS_COMPILED_ANDROID_X86)) ? 64 : 72);
+        return getBufPtr().getInt(CHandler.IS_COMPILED_ANDROID_X86 ? 64 : 80);
     }
 
     /**
      * Used internally to detect a valid definition. DO NOT SET.
      */
     public void internalValue(int internalValue) {
-        getBufPtr().setInt((CHandler.IS_COMPILED_ANDROID_X86) ? 60 : ((CHandler.IS_32_BIT && CHandler.IS_COMPILED_WIN) || (CHandler.IS_32_BIT && CHandler.IS_COMPILED_UNIX && !CHandler.IS_COMPILED_ANDROID_X86)) ? 64 : 72, internalValue);
+        getBufPtr().setInt(CHandler.IS_COMPILED_ANDROID_X86 ? 64 : 80, internalValue);
     }
 
     public static final class b2ShapeDefPointer extends StackElementPointer<b2ShapeDef> {

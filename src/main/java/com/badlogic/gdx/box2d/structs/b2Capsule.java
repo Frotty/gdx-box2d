@@ -1,3 +1,4 @@
+// Regenerated for Box2D 3.2.0 in the Frotty desktop fork.
 package com.badlogic.gdx.box2d.structs;
 
 import com.badlogic.gdx.jnigen.runtime.CHandler;
@@ -9,8 +10,7 @@ import com.badlogic.gdx.box2d.FFITypes;
 import com.badlogic.gdx.box2d.structs.b2Vec2;
 
 /**
- * A solid capsule can be viewed as two semicircles connected
- * by a rectangle.
+ * A solid capsule can be viewed as two semicircles connected by a rectangle.
  */
 public final class b2Capsule extends Struct {
 
@@ -19,7 +19,7 @@ public final class b2Capsule extends Struct {
     private final static long __ffi_type;
 
     static {
-        __ffi_type = FFITypes.getCTypeInfo(16).getFfiType();
+        __ffi_type = FFITypes.getCTypeInfo(21).getFfiType();
         __size = CHandler.getSizeFromFFIType(__ffi_type);
     }
 
